@@ -3,61 +3,855 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StockKoala — Inventory Management for Shopify</title>
+  <title>StockKoala — The inventory app that pays for itself</title>
+  <meta name="description" content="Smarter forecasting, faster purchase orders, cleaner receiving, accurate counts. StockKoala helps Shopify merchants make more by avoiding stockouts and save more by avoiding overbuying and expired stock.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="StockKoala — The inventory app that pays for itself">
+  <meta property="og:description" content="Forecast demand, generate POs, receive cleanly, and count without spreadsheets. Built for Shopify merchants who want to stop losing money on inventory.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stockkoala.com/">
+  <meta property="og:image" content="https://stockkoala.com/SK-Full-Logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/webp" href="SK-Koala.webp">
+  <link rel="preload" as="image" href="screenshots/hero.webp">
 </head>
 <body>
   <header>
     <div class="container">
-      <div class="logo"><img src="SK-Koala.webp" alt="" class="logo-icon"><img src="SK-TextLogo.webp" alt="StockKoala" class="logo-text"></div>
+      <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="SK-Koala.webp" alt="" class="logo-icon"><img src="SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
       <nav>
         <a href="/pricing/">Pricing</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="data-deletion.html">Data Deletion</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
         <a href="support.html">Support</a>
+        <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- 1. HERO -->
     <section class="hero">
       <div class="container">
-        <img src="SK-Full-Logo.webp" alt="StockKoala" class="hero-logo">
-        <h1>Inventory management,<br>simplified.</h1>
-        <p class="subtitle">StockKoala helps Shopify merchants track inventory, manage expiration dates, and never miss a restock.</p>
-        <a href="https://apps.shopify.com/stockkoala" class="btn">Get StockKoala on Shopify</a>
+        <span class="eyebrow">For Shopify Merchants</span>
+        <h1>The inventory app<br>that <span class="accent">pays for itself.</span></h1>
+        <p class="subtitle">Forecasting, POs, receiving, and counts — built for Shopify merchants who want to sell more and waste less.</p>
+        <div class="proof-chip">
+          <span class="chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          One prevented stockout can <strong>cover 3 months.</strong>
+        </div>
+        <div class="cta-row">
+          <a href="https://apps.shopify.com/stockkoala" class="btn">Install on Shopify <span class="btn-arrow">→</span></a>
+          <a href="https://calendar.app.google/iLuTeaUxQC3u89CdA" target="_blank" rel="noopener" class="btn btn-ghost">Book a 1:1 onboarding call</a>
+        </div>
+        <p class="hero-meta"><strong>14-day free trial</strong> · No credit card · Cancel from your Shopify admin</p>
+      </div>
+
+      <div class="hero-shot reveal">
+        <div class="shot-frame" style="max-width: 1100px;">
+          <img src="screenshots/hero.webp" alt="StockKoala dashboard showing inventory overview" width="2400" height="1500">
+        </div>
       </div>
     </section>
 
-    <section class="features">
+    <!-- 2. SOCIAL PROOF (hidden until ready) -->
+    <!-- SOCIAL PROOF: uncomment when you have a star rating, merchant count, or logos.
+    <section class="section tight alt">
       <div class="container">
-        <div class="feature-grid">
-          <div class="feature">
-            <h3>Inventory Check-In</h3>
-            <p>Badge-based employee login with barcode scanner support. Track who checked what, when.</p>
+        <p style="text-align:center;color:var(--muted-2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Trusted by Shopify merchants</p>
+      </div>
+    </section>
+    -->
+
+    <!-- 3. PROBLEM -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">The problem</span>
+          <h2>You're losing customers to inventory mistakes.</h2>
+          <p>Shopify shows what you should have. It doesn't catch shrinkage, expiring products, or warn you before a bestseller goes out of stock.</p>
+        </div>
+        <div class="problem-grid">
+          <div class="problem-card reveal">
+            <img src="screenshots/Shrikage.webp" alt="" class="problem-icon" width="56" height="56">
+            <h3>Shrinkage leads to oversells</h3>
+            <p>Phantom stock from damage, mispicks, and returns. You find out at pick time — and the customer pays for it.</p>
           </div>
-          <div class="feature">
-            <h3>Expiration Tracking</h3>
-            <p>Batch-level expiration dates with FIFO allocation. Never ship expired product again.</p>
+          <div class="problem-card reveal">
+            <img src="screenshots/Clock.webp" alt="" class="problem-icon" width="56" height="56">
+            <h3>Expired products kill trust</h3>
+            <p>Without batch-level expiry tracking, FIFO becomes guesswork. Product expires in the back, ships late, costs you refunds and trust.</p>
           </div>
-          <div class="feature">
-            <h3>Smart Forecasting</h3>
-            <p>Sales velocity analysis with reorder recommendations. Know exactly when to restock.</p>
+          <div class="problem-card reveal">
+            <img src="screenshots/Lose-Money.webp" alt="" class="problem-icon" width="56" height="56">
+            <h3>Stockouts drain revenue</h3>
+            <p>When a bestseller hits zero, the sale's already gone. No early warning, no reorder timing, no clue what it's costing you.</p>
           </div>
-          <div class="feature">
-            <h3>Reports & Analytics</h3>
-            <p>Shrinkage analysis, health scorecards, and audit trails. See the full picture.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">How it works</span>
+          <h2>Three steps. No spreadsheets.</h2>
+          <p>Plan what to buy, generate the PO, then receive and count cleanly when it lands.</p>
+        </div>
+        <div class="steps-tabbed">
+          <div class="step-tabs" role="tablist">
+            <button type="button" class="step-tab is-active" data-step="1" role="tab" aria-selected="true">
+              <span class="step-tab-num">1</span>
+              <span>Plan &amp; Forecast</span>
+            </button>
+            <button type="button" class="step-tab" data-step="2" role="tab" aria-selected="false">
+              <span class="step-tab-num">2</span>
+              <span>Create PO's</span>
+            </button>
+            <button type="button" class="step-tab" data-step="3" role="tab" aria-selected="false">
+              <span class="step-tab-num">3</span>
+              <span>Receive &amp; count</span>
+            </button>
           </div>
-          <div class="feature">
-            <h3>Purchase Orders</h3>
-            <p>Create and track POs with supplier management. Streamline your ordering process.</p>
+          <div class="step-panels">
+
+          <!-- STEP 1 — Plan & Forecast -->
+          <div class="step-row is-active" data-step="1">
+            <div class="step-copy">
+              <div class="step-num">1</div>
+              <h3>Plan &amp; Forecast</h3>
+              <p>See real sell-through, seasonality, and expiration risk per product — without stockouts skewing the numbers. One click adds anything low to your order list.</p>
+            </div>
+            <div class="step-visual">
+              <div class="shot-frame mock-dash mock-dash-7col" aria-label="Plan & Forecast dashboard sample">
+                <div class="mock-dash-head">
+                  <span>Product</span>
+                  <span>Units</span>
+                  <span>Vel.</span>
+                  <span>Days</span>
+                  <span>Status</span>
+                  <span>Order Qty</span>
+                  <span>Action</span>
+                </div>
+                <div class="mock-dash-row">
+                  <div class="mock-prod">
+                    <img class="mock-thumb" src="screenshots/Black-t-shirt.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Tim's T-shirt</strong>
+                      <span>Black / M</span>
+                    </div>
+                  </div>
+                  <span class="mock-num mock-danger">0</span>
+                  <span class="mock-num">1.2/d</span>
+                  <span class="mock-num mock-danger">0</span>
+                  <span class="mock-pill mock-pill-danger">Sold out</span>
+                  <div class="mock-qty" data-qty="5">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>5</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                  <span class="mock-pill mock-pill-warn">In progress</span>
+                </div>
+                <div class="mock-dash-row">
+                  <div class="mock-prod">
+                    <img class="mock-thumb" src="screenshots/T-shirt.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Tim's T-shirt</strong>
+                      <span>Brown / L</span>
+                    </div>
+                  </div>
+                  <span class="mock-num mock-danger">0</span>
+                  <span class="mock-num">0.4/d</span>
+                  <span class="mock-num mock-danger">0</span>
+                  <span class="mock-pill mock-pill-danger">Sold out</span>
+                  <div class="mock-qty" data-qty="2">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>2</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                  <span class="mock-pill mock-pill-ok">Ready</span>
+                </div>
+                <div class="mock-dash-row">
+                  <div class="mock-prod">
+                    <img class="mock-thumb" src="screenshots/Hat.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Baseball Cap</strong>
+                      <span>One size</span>
+                    </div>
+                  </div>
+                  <span class="mock-num">10</span>
+                  <span class="mock-num">0.3/d</span>
+                  <span class="mock-num">33</span>
+                  <span class="mock-pill mock-pill-ok">OK</span>
+                  <div class="mock-qty" data-qty="1">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>1</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                  <span class="mock-pill mock-pill-info">Ordered</span>
+                </div>
+                <div class="mock-dash-row">
+                  <div class="mock-prod">
+                    <img class="mock-thumb" src="screenshots/Chocolate.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Chocolate Bars</strong>
+                      <span>Case · 30</span>
+                    </div>
+                  </div>
+                  <span class="mock-num">342</span>
+                  <span class="mock-num">1.4/d</span>
+                  <span class="mock-num">244</span>
+                  <span class="mock-pill mock-pill-ok">OK</span>
+                  <div class="mock-qty" data-qty="2">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>2</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                  <button type="button" class="mock-order-btn">+ Order</button>
+                </div>
+                <div class="mock-dash-row">
+                  <div class="mock-prod">
+                    <img class="mock-thumb" src="screenshots/Cookie.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Cookies</strong>
+                      <span>Case · 80</span>
+                    </div>
+                  </div>
+                  <span class="mock-num">354</span>
+                  <span class="mock-num">0.9/d</span>
+                  <span class="mock-num">393</span>
+                  <span class="mock-pill mock-pill-ok">OK</span>
+                  <div class="mock-qty" data-qty="5">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>5</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                  <button type="button" class="mock-order-btn">+ Order</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="feature">
-            <h3>Employee Access Control</h3>
-            <p>Page-level permissions with badge IDs. Give each team member exactly the access they need.</p>
+
+          <!-- STEP 2 — Create PO's -->
+          <div class="step-row" data-step="2">
+            <div class="step-copy">
+              <div class="step-num">2</div>
+              <h3>Create PO's</h3>
+              <p>Turn that list into a purchase order, assign it to whoever's buying, and capture supplier receipts as they arrive. Review and push price updates back to Shopify from one place.</p>
+            </div>
+            <div class="step-visual">
+              <div class="shot-frame mock-po" aria-label="Purchase Orders sample">
+                <div class="mock-po-head">
+                  <span class="mock-po-title">Purchase Orders</span>
+                  <span class="mock-po-tag">My POs only</span>
+                </div>
+                <div class="mock-po-tabs" role="tablist">
+                  <button type="button" class="mock-po-tab is-active" data-po="po1">PO-2026-0001 <em>(0/1)</em></button>
+                  <button type="button" class="mock-po-tab" data-po="po2">PO-2026-0002 <em>(2/4)</em></button>
+                  <button type="button" class="mock-po-tab" data-po="po3">PO-2026-0003 <em>(0/2)</em></button>
+                </div>
+
+                <div class="mock-po-pane" data-po-pane="po1">
+                  <div class="mock-po-deadline">Deadline: 6/9/2026 <span>17 days left</span></div>
+                  <div class="mock-po-card">
+                    <img class="mock-thumb mock-thumb-lg" src="screenshots/Black-t-shirt.png" alt="">
+                    <div class="mock-po-body">
+                      <div class="mock-po-line">
+                        <strong>Tim's T-shirts · Black / Large</strong>
+                      </div>
+                      <div class="mock-po-progress-label" data-of="2">
+                        <b>1</b> of 2 cases
+                      </div>
+                      <div class="mock-progress">
+                        <div class="mock-progress-fill" style="width:50%;"></div>
+                      </div>
+                    </div>
+                    <div class="mock-po-right">
+                      <div class="mock-qty mock-qty-po" data-qty="1" data-max="2">
+                        <button type="button" aria-label="Decrease">−</button>
+                        <b>1</b>
+                        <button type="button" aria-label="Increase">+</button>
+                      </div>
+                      <button type="button" class="mock-save-btn">Save</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-po-pane" data-po-pane="po2" hidden>
+                  <div class="mock-po-deadline">Deadline: 6/12/2026 <span>20 days left</span></div>
+                  <div class="mock-po-card">
+                    <img class="mock-thumb mock-thumb-lg" src="screenshots/Chocolate.png" alt="">
+                    <div class="mock-po-body">
+                      <div class="mock-po-line">
+                        <strong>Chocolate Bars · Case 30</strong>
+                      </div>
+                      <div class="mock-po-progress-label" data-of="2">
+                        <b>2</b> of 2 cases
+                      </div>
+                      <div class="mock-progress">
+                        <div class="mock-progress-fill mock-progress-done" style="width:100%;"></div>
+                      </div>
+                    </div>
+                    <div class="mock-po-right">
+                      <div class="mock-qty mock-qty-po" data-qty="2" data-max="2">
+                        <button type="button" aria-label="Decrease">−</button>
+                        <b>2</b>
+                        <button type="button" aria-label="Increase">+</button>
+                      </div>
+                      <span class="mock-pill mock-pill-ok">Ready</span>
+                    </div>
+                  </div>
+                  <div class="mock-po-card">
+                    <img class="mock-thumb mock-thumb-lg" src="screenshots/Cookie.png" alt="">
+                    <div class="mock-po-body">
+                      <div class="mock-po-line">
+                        <strong>Cookies · Case 80</strong>
+                      </div>
+                      <div class="mock-po-progress-label" data-of="4">
+                        <b>0</b> of 4 cases
+                      </div>
+                      <div class="mock-progress">
+                        <div class="mock-progress-fill" style="width:0%;"></div>
+                      </div>
+                    </div>
+                    <div class="mock-po-right">
+                      <div class="mock-qty mock-qty-po" data-qty="0" data-max="4">
+                        <button type="button" aria-label="Decrease">−</button>
+                        <b>0</b>
+                        <button type="button" aria-label="Increase">+</button>
+                      </div>
+                      <button type="button" class="mock-save-btn">Save</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-po-pane" data-po-pane="po3" hidden>
+                  <div class="mock-po-deadline">Deadline: 6/20/2026 <span>28 days left</span></div>
+                  <div class="mock-po-card">
+                    <img class="mock-thumb mock-thumb-lg" src="screenshots/Hat.png" alt="">
+                    <div class="mock-po-body">
+                      <div class="mock-po-line">
+                        <strong>Baseball Cap · One size</strong>
+                      </div>
+                      <div class="mock-po-progress-label" data-of="3">
+                        <b>0</b> of 3 cases
+                      </div>
+                      <div class="mock-progress">
+                        <div class="mock-progress-fill" style="width:0%;"></div>
+                      </div>
+                    </div>
+                    <div class="mock-po-right">
+                      <div class="mock-qty mock-qty-po" data-qty="0" data-max="3">
+                        <button type="button" aria-label="Decrease">−</button>
+                        <b>0</b>
+                        <button type="button" aria-label="Increase">+</button>
+                      </div>
+                      <button type="button" class="mock-save-btn">Save</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- STEP 3 — Receive & count -->
+          <div class="step-row" data-step="3">
+            <div class="step-copy">
+              <div class="step-num">3</div>
+              <h3>Receive &amp; count</h3>
+              <p>Receive against what you ordered and update Shopify as you unpack. Quick low-stock checks and expiry alerts catch problems before they reach customers.</p>
+            </div>
+            <div class="step-visual">
+              <div class="shot-frame mock-check" aria-label="Daily check sample">
+                <div class="mock-check-head">
+                  <span class="mock-check-title">Check</span>
+                  <span class="mock-check-tag">Daily checks</span>
+                </div>
+                <div class="mock-check-search">
+                  <span class="mock-search-icon" aria-hidden="true">⌕</span>
+                  Scan barcode or type product…
+                </div>
+                <div class="mock-check-list-head">
+                  <span></span>
+                  <span></span>
+                  <span>Product</span>
+                  <span>Bin</span>
+                  <span>Count</span>
+                  <span>Action</span>
+                </div>
+                <div class="mock-check-list">
+                  <div class="mock-check-row needs-check">
+                    <button type="button" class="mock-check-box" aria-label="Mark checked"></button>
+                    <img class="mock-thumb" src="screenshots/Cookie.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Tim's Cookies</strong>
+                      <span>Case · 80</span>
+                    </div>
+                    <span class="mock-bin">S02</span>
+                    <div class="mock-qty" data-qty="3">
+                      <button type="button" aria-label="Decrease">−</button>
+                      <b>3</b>
+                      <button type="button" aria-label="Increase">+</button>
+                    </div>
+                    <button type="button" class="mock-batches-btn" data-product="Tim's Cookies — Case · 80">Batches (1)</button>
+                  </div>
+                  <div class="mock-check-row needs-check">
+                    <button type="button" class="mock-check-box" aria-label="Mark checked"></button>
+                    <img class="mock-thumb" src="screenshots/White-Chocolate.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Chocolate Bars</strong>
+                      <span>White · Case 30</span>
+                    </div>
+                    <span class="mock-bin">S03</span>
+                    <div class="mock-qty" data-qty="8">
+                      <button type="button" aria-label="Decrease">−</button>
+                      <b>8</b>
+                      <button type="button" aria-label="Increase">+</button>
+                    </div>
+                    <button type="button" class="mock-batches-btn" data-product="Chocolate Bars — White · Case 30">Batches (2)</button>
+                  </div>
+                  <div class="mock-check-row">
+                    <button type="button" class="mock-check-box" aria-label="Mark checked"></button>
+                    <img class="mock-thumb" src="screenshots/Black-t-shirt.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Tim's T-shirts</strong>
+                      <span>Black / L</span>
+                    </div>
+                    <span class="mock-bin">L01</span>
+                    <div class="mock-qty" data-qty="2">
+                      <button type="button" aria-label="Decrease">−</button>
+                      <b>2</b>
+                      <button type="button" aria-label="Increase">+</button>
+                    </div>
+                    <button type="button" class="mock-save-btn">Save</button>
+                  </div>
+                  <div class="mock-check-row">
+                    <button type="button" class="mock-check-box" aria-label="Mark checked"></button>
+                    <img class="mock-thumb" src="screenshots/Hat.png" alt="">
+                    <div class="mock-prod-text">
+                      <strong>Baseball Cap</strong>
+                      <span>One size</span>
+                    </div>
+                    <span class="mock-bin">L06</span>
+                    <div class="mock-qty" data-qty="10">
+                      <button type="button" aria-label="Decrease">−</button>
+                      <b>10</b>
+                      <button type="button" aria-label="Increase">+</button>
+                    </div>
+                    <button type="button" class="mock-save-btn">Save</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURE DEEP-DIVE -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">What's inside</span>
+          <h2>Built for the way real stores actually run.</h2>
+          <p>Not a generic inventory app with Shopify slapped on top. Every feature is designed around how merchants actually count, restock, and ship.</p>
+        </div>
+
+        <div class="feature-row reveal">
+          <div class="feature-copy">
+            <span class="feature-tag">Plan &amp; forecast</span>
+            <h3>The planning hub that knows when you were sold out.</h3>
+            <p>Every product on one page — sales velocity, seasonality, batch expiration, days-of-cover. A daily inventory snapshot tracks how many days each SKU was <em>actually</em> sold out, so stockout periods don't drag your velocity down and force you to under-order forever. When the timing's right, the page tells you — and a single click drafts the PO.</p>
+            <ul>
+              <li>Snapshot-aware velocity — stockout days don't tank your numbers</li>
+              <li>Seasonality and expiration baked into every recommendation</li>
+              <li>Per-product reorder timing — knows <em>when</em> to order, not just <em>what</em></li>
+              <li>One click moves a product into a draft PO, ready to assign</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="viz viz-velocity" data-viz="velocity" aria-label="Stockout-aware velocity chart">
+              <div class="viz-head">
+                <span class="viz-title">Daily velocity</span>
+                <div class="viz-legend">
+                  <span class="viz-legend-item"><span class="viz-swatch viz-swatch-gray"></span>Raw</span>
+                  <span class="viz-legend-item"><span class="viz-swatch viz-swatch-green"></span>Snapshot-corrected</span>
+                </div>
+              </div>
+              <svg class="viz-chart" viewBox="0 0 520 240" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="vizGreenFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#34a853" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#34a853" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid -->
+                <line x1="0" y1="60" x2="520" y2="60" stroke="#eef0ee" stroke-width="1"/>
+                <line x1="0" y1="120" x2="520" y2="120" stroke="#eef0ee" stroke-width="1"/>
+                <line x1="0" y1="180" x2="520" y2="180" stroke="#eef0ee" stroke-width="1"/>
+                <!-- Stockout zone -->
+                <rect class="viz-stockout" x="200" y="20" width="120" height="200" fill="#fde2e2" opacity="0"/>
+                <text class="viz-stockout-label" x="260" y="40" text-anchor="middle" fill="#a91e1e" font-size="11" font-weight="700" opacity="0">SOLD OUT</text>
+                <!-- Raw (gray) line — decays after stockout -->
+                <path class="viz-line viz-line-raw" d="M 0,90 L 60,82 L 120,88 L 180,80 L 200,84 L 320,150 L 380,170 L 440,182 L 520,195"
+                  fill="none" stroke="#bdbdbd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/>
+                <!-- Green corrected line — holds steady -->
+                <path class="viz-line viz-line-green" d="M 0,90 L 60,82 L 120,88 L 180,80 L 200,84 L 320,82 L 380,80 L 440,84 L 520,82"
+                  fill="none" stroke="#34a853" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/>
+                <path class="viz-area-green" d="M 0,90 L 60,82 L 120,88 L 180,80 L 200,84 L 320,82 L 380,80 L 440,84 L 520,82 L 520,240 L 0,240 Z"
+                  fill="url(#vizGreenFill)" opacity="0"/>
+              </svg>
+              <div class="viz-callout">
+                <span class="viz-callout-num" data-count="2">0</span>
+                <span class="viz-callout-label">days accuracy on reorder timing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+          <div class="feature-copy">
+            <span class="feature-tag">Purchase orders</span>
+            <h3>POs that route themselves. Receipts that update your pricing.</h3>
+            <p>Push a draft to a full PO, assign it to the employee responsible, and they see only the items they're buying — no clutter, no cross-talk. When supplier receipts come back, attach them to the PO and StockKoala auto-links each receipt line to the products you just ordered. From the receipt viewer, the admin updates Shopify cost &amp; sell prices for every linked product in one move.</p>
+            <ul>
+              <li>Assign POs to the employee who actually places the order</li>
+              <li>Each buyer sees only their own items — clean, focused queues</li>
+              <li>Receipts auto-link to recently-ordered products (or override manually)</li>
+              <li>Update Shopify cost &amp; sell prices straight from the receipt</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="viz viz-flow" data-viz="po-flow" aria-label="PO receipt to Shopify pricing flow">
+              <div class="viz-head">
+                <span class="viz-title">Receipt → Shopify pricing</span>
+              </div>
+              <div class="viz-flow-stages">
+                <div class="viz-flow-card viz-flow-po">
+                  <span class="viz-flow-tag">PO-2026-0001</span>
+                  <strong>Assigned to Amy</strong>
+                </div>
+                <div class="viz-flow-arrow" aria-hidden="true">
+                  <span class="viz-flow-dot"></span>
+                </div>
+                <div class="viz-flow-card viz-flow-receipt">
+                  <span class="viz-flow-tag">Receipt</span>
+                  <strong>Auto-linked</strong>
+                </div>
+              </div>
+              <div class="viz-flow-prices">
+                <div class="viz-flow-price-row" style="--i:1">
+                  <span class="viz-flow-prod">Cookies</span>
+                  <span class="viz-flow-old">$12.00</span>
+                  <span class="viz-flow-tiny-arrow">→</span>
+                  <span class="viz-flow-new">$13.50</span>
+                </div>
+                <div class="viz-flow-price-row" style="--i:2">
+                  <span class="viz-flow-prod">Chocolate Bars</span>
+                  <span class="viz-flow-old">$4.99</span>
+                  <span class="viz-flow-tiny-arrow">→</span>
+                  <span class="viz-flow-new">$5.49</span>
+                </div>
+                <div class="viz-flow-price-row" style="--i:3">
+                  <span class="viz-flow-prod">T-shirt · Black</span>
+                  <span class="viz-flow-old">$24.00</span>
+                  <span class="viz-flow-tiny-arrow">→</span>
+                  <span class="viz-flow-new">$26.00</span>
+                </div>
+              </div>
+              <div class="viz-callout">
+                <span class="viz-callout-num" data-count="3">0</span>
+                <span class="viz-callout-label">prices synced to Shopify</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row reveal">
+          <div class="feature-copy">
+            <span class="feature-tag">Receiving</span>
+            <h3>Three numbers reconciled in minutes: ordered, purchased, received.</h3>
+            <p>Your checker opens Receiving mode and sees, per product, how many units were <em>ordered</em>, how many were <em>invoiced on the receipt</em>, and how many they just unpacked. Variances are obvious before product hits your shelves. The count posts straight to Shopify, and the PO auto-completes the moment every line reconciles.</p>
+            <ul>
+              <li>Ordered vs purchased vs received — side by side, per product</li>
+              <li>Counts post to Shopify automatically — no manual entry</li>
+              <li>PO closes itself the moment every line reconciles</li>
+              <li>Partial shipments tracked cleanly across multiple receives</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="viz viz-match" data-viz="match" aria-label="Three-way match reconciliation">
+              <div class="viz-head">
+                <span class="viz-title">Three-way reconciliation</span>
+              </div>
+              <div class="viz-match-cols">
+                <div class="viz-match-col">
+                  <span class="viz-match-label">Ordered</span>
+                  <span class="viz-match-num" data-count="48">0</span>
+                </div>
+                <div class="viz-match-col">
+                  <span class="viz-match-label">Purchased</span>
+                  <span class="viz-match-num" data-count="48">0</span>
+                </div>
+                <div class="viz-match-col viz-match-col-live">
+                  <span class="viz-match-label">Received</span>
+                  <span class="viz-match-num" data-count="48">0</span>
+                </div>
+              </div>
+              <div class="viz-match-bar">
+                <div class="viz-match-bar-fill"></div>
+              </div>
+              <div class="viz-match-status">
+                <span class="viz-match-check" aria-hidden="true">✓</span>
+                <span>PO auto-completed · synced to Shopify</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+          <div class="feature-copy">
+            <span class="feature-tag">Counts &amp; health</span>
+            <h3>Stay accurate after the boxes are gone.</h3>
+            <p>Schedule daily section checks — your team walks an aisle, hand-counts low-stock items, and Shopify is corrected on the spot. Expiring batches surface before they ship so you can pull them. Every decrease is tagged with a reason (damage, expiration, or missing), and every action is logged per employee — so your shrinkage reports tell you <em>what</em> and <em>who</em>, not just <em>how much</em>.</p>
+            <ul>
+              <li>Scheduled section checks for low-stock and fast-movers</li>
+              <li>Expiry alerts so batches get pulled before they ship</li>
+              <li>Reduction reason codes — damage, expiration, or missing</li>
+              <li>Per-employee audit log + inventory-health reports, overall and per product</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="viz viz-health" data-viz="health" aria-label="Inventory health and audit log">
+              <div class="viz-head">
+                <span class="viz-title">Inventory health · 24h</span>
+              </div>
+              <div class="viz-health-body">
+                <div class="viz-donut-wrap">
+                  <svg viewBox="0 0 120 120" class="viz-donut" aria-hidden="true">
+                    <circle class="viz-donut-track" cx="60" cy="60" r="42"/>
+                    <circle class="viz-donut-seg viz-donut-healthy" cx="60" cy="60" r="42"/>
+                    <circle class="viz-donut-seg viz-donut-low" cx="60" cy="60" r="42"/>
+                    <circle class="viz-donut-seg viz-donut-expiring" cx="60" cy="60" r="42"/>
+                    <circle class="viz-donut-seg viz-donut-out" cx="60" cy="60" r="42"/>
+                  </svg>
+                  <div class="viz-donut-center">
+                    <span class="viz-donut-num" data-count="412">0</span>
+                    <span class="viz-donut-sub">SKUs</span>
+                  </div>
+                </div>
+                <ul class="viz-donut-legend">
+                  <li><span class="viz-swatch-dot" style="background:#34a853"></span>Healthy <strong>60%</strong></li>
+                  <li><span class="viz-swatch-dot" style="background:#f59e0b"></span>Low stock <strong>20%</strong></li>
+                  <li><span class="viz-swatch-dot" style="background:#b85cc8"></span>Expiring <strong>12%</strong></li>
+                  <li><span class="viz-swatch-dot" style="background:#d12d2d"></span>Out <strong>8%</strong></li>
+                </ul>
+              </div>
+              <div class="viz-log">
+                <span class="viz-log-title">Recent activity</span>
+                <div class="viz-log-entry" style="--i:1">
+                  <span class="viz-log-who">Sarah</span>
+                  <span class="viz-log-what">counted Aisle 3 · 14 SKUs verified</span>
+                </div>
+                <div class="viz-log-entry" style="--i:2">
+                  <span class="viz-log-who">Mike</span>
+                  <span class="viz-log-what">Cookies · 1 damaged</span>
+                  <span class="viz-log-tag viz-log-tag-warn">Damage</span>
+                </div>
+                <div class="viz-log-entry" style="--i:3">
+                  <span class="viz-log-who">Jen</span>
+                  <span class="viz-log-what">Chocolate Bars · pulled 3 short-dated</span>
+                  <span class="viz-log-tag viz-log-tag-purple">Expiring</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. MINI FEATURES (click to expand) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">And there's more</span>
+          <h2>Small features that earn their keep.</h2>
+          <p>The stuff that's not glamorous but saves you hours every week. Click any to learn more.</p>
+        </div>
+
+        <div class="mini-features reveal">
+          <details class="mini-feature">
+            <summary>
+              <span class="mini-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="13" y1="14" x2="13" y2="18"/></svg>
+              </span>
+              <span class="mini-label">Pricing calculator</span>
+            </summary>
+            <div class="mini-body">Add product cost, shipping, taxes, and duties together to calculate the true cost of every SKU. Push updated cost and sell prices back to Shopify right from the app — and convert between multiple currencies along the way.</div>
+          </details>
+
+          <details class="mini-feature">
+            <summary>
+              <span class="mini-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l-3-3"/><path d="M17 17H7l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+              </span>
+              <span class="mini-label">Multi-currency support</span>
+            </summary>
+            <div class="mini-body">Buying from overseas suppliers or selling in multiple regions? Convert costs and sell prices across currencies with up-to-date exchange rates. No more spreadsheets, no more rounding errors.</div>
+          </details>
+
+          <details class="mini-feature">
+            <summary>
+              <span class="mini-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="4" x2="4" y2="20"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="10" y1="4" x2="10" y2="20"/><line x1="14" y1="4" x2="14" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="20" y1="4" x2="20" y2="20"/></svg>
+              </span>
+              <span class="mini-label">Print your own barcodes</span>
+            </summary>
+            <div class="mini-body">Products without barcodes? Generate UPC, EAN, or Code 128 labels right from the app and print them on any standard label printer. No third-party generator required.</div>
+          </details>
+
+          <details class="mini-feature">
+            <summary>
+              <span class="mini-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </span>
+              <span class="mini-label">Packaging supplies tracking</span>
+            </summary>
+            <div class="mini-body">Boxes, bubble wrap, void fill, mailers — track non-product items right alongside your inventory. Get low-stock alerts so you never run out mid-shipment.</div>
+          </details>
+
+          <details class="mini-feature">
+            <summary>
+              <span class="mini-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="8 13 10 15 16 11"/></svg>
+              </span>
+              <span class="mini-label">CSV imports &amp; exports</span>
+            </summary>
+            <div class="mini-body">Bring counts, suppliers, and purchase orders in from a spreadsheet. Export anything as CSV for your accountant, your bookkeeper, or your own analysis in Excel or Google Sheets.</div>
+          </details>
+
+          <details class="mini-feature">
+            <summary>
+              <span class="mini-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
+              </span>
+              <span class="mini-label">Scheduled check routines</span>
+            </summary>
+            <div class="mini-body">Set up recurring count cadences — daily for fast-movers, weekly for the steady stuff, monthly for the long tail. Tasks land in your team's queue automatically, with reminders.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRICING TEASER -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Pricing</span>
+          <h2>Start free. Grow into it.</h2>
+          <p>Every paid plan is a 14-day free trial. Cancel anytime from your Shopify admin.</p>
+        </div>
+
+        <div class="pricing-teaser reveal">
+          <div class="teaser-card">
+            <div class="t-name">Starter</div>
+            <div class="t-price">Free</div>
+            <p class="t-desc">Barcode counting, low-stock alerts, 1 employee. Good for solo shops.</p>
+          </div>
+          <div class="teaser-card">
+            <div class="t-name">Growth</div>
+            <div class="t-price">$39.99 <small>/mo</small></div>
+            <p class="t-desc">Unlimited employees, CSV exports, batch &amp; expiry, scheduled checks.</p>
+          </div>
+          <div class="teaser-card">
+            <div class="t-name">Pro</div>
+            <div class="t-price">$69.99 <small>/mo</small></div>
+            <p class="t-desc">Everything in Growth, plus full purchase orders &amp; supplier management.</p>
+          </div>
+          <div class="teaser-card featured">
+            <div class="t-name">Business</div>
+            <div class="t-price">$119.99 <small>/mo</small></div>
+            <p class="t-desc">Forecasting, reorder points, margin &amp; shrinkage analytics.</p>
+          </div>
+        </div>
+
+        <p class="teaser-link"><a href="/pricing/">See full feature comparison →</a></p>
+      </div>
+    </section>
+
+    <!-- 7. TESTIMONIAL (hidden until ready) -->
+    <!-- TESTIMONIAL: uncomment when you have a quote + name + store.
+    <section class="section alt">
+      <div class="container" style="max-width:760px;text-align:center">
+        <blockquote style="font-size:24px;font-weight:600;line-height:1.4;color:var(--ink);letter-spacing:-.01em">
+          "Quote goes here — one sentence is plenty."
+        </blockquote>
+        <p style="margin-top:20px;color:var(--muted);font-size:15px">— Name, Title at Store Name</p>
+      </div>
+    </section>
+    -->
+
+    <!-- 8. FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2>Questions worth asking.</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details>
+            <summary>How long does it take to get set up?</summary>
+            <div class="faq-body">Most stores are counting within 30 minutes of install. The app syncs your Shopify catalog automatically — you just create badges for your team and start scanning. For larger catalogs, <a href="https://calendar.app.google/iLuTeaUxQC3u89CdA" target="_blank" rel="noopener">book a 1:1 onboarding call</a> and we'll walk you through it live.</div>
+          </details>
+          <details>
+            <summary>Will this work with my existing barcodes?</summary>
+            <div class="faq-body">Yes. StockKoala reads any standard product barcode (UPC, EAN, Code 128, QR). If your products don't have barcodes, you can generate and print your own from inside the app.</div>
+          </details>
+          <details>
+            <summary>What Shopify permissions does it need, and what data does it touch?</summary>
+            <div class="faq-body">Read &amp; write access to products, inventory, locations, and orders — the minimum needed to keep counts in sync. We don't read customer PII. Full details in our <a href="/privacy.html">privacy policy</a>.</div>
+          </details>
+          <details>
+            <summary>Do you support multiple locations?</summary>
+            <div class="faq-body">Yes. StockKoala respects your Shopify locations and tracks counts, batches, and POs per location. Multi-buyer and multi-ship-to are included on Pro and Business plans.</div>
+          </details>
+          <details>
+            <summary>How does billing work?</summary>
+            <div class="faq-body">Billing is handled by Shopify and appears on your regular Shopify invoice. Every paid plan starts with a 14-day free trial. You can cancel anytime from your Shopify admin — no email required.</div>
+          </details>
+          <details>
+            <summary>What happens to my data if I uninstall?</summary>
+            <div class="faq-body">Your Shopify inventory stays in Shopify, untouched. StockKoala-specific data (batches, POs, activity logs) is retained for 30 days in case you reinstall, then permanently deleted. Request immediate deletion anytime via our <a href="/data-deletion.html">data deletion page</a>.</div>
+          </details>
+          <details>
+            <summary>Can I migrate from another inventory app?</summary>
+            <div class="faq-body">In most cases, yes — we can import counts, suppliers, and POs from CSV. <a href="https://calendar.app.google/iLuTeaUxQC3u89CdA" target="_blank" rel="noopener">Book an onboarding call</a> and we'll scope the migration with you before you commit.</div>
+          </details>
+          <details>
+            <summary>Who do I talk to if something breaks?</summary>
+            <div class="faq-body">Email <a href="mailto:support@stockkoala.com">support@stockkoala.com</a>. Critical issues get a response within 24 hours. See our <a href="/support.html">support page</a> for full response-time targets.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FINAL CTA BAND -->
+    <section class="cta-band" id="book-call">
+      <div class="container">
+        <h2>Ready to stop counting in your head?</h2>
+        <p>Install StockKoala in your Shopify admin in under 2 minutes — or book a free 1:1 onboarding call and we'll set it up with you.</p>
+        <div class="cta-row">
+          <a href="https://apps.shopify.com/stockkoala" class="btn">Install on Shopify <span class="btn-arrow">→</span></a>
+          <a href="https://calendar.app.google/iLuTeaUxQC3u89CdA" target="_blank" rel="noopener" class="btn btn-ghost">Book a 1:1 onboarding call</a>
         </div>
       </div>
     </section>
@@ -69,8 +863,10 @@
         <div class="footer-brand"><img src="SK-TextLogo.webp" alt="StockKoala" class="footer-logo"></div>
         <div class="footer-links">
           <a href="/pricing/">Pricing</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
           <a href="data-deletion.html">Data Deletion</a>
           <a href="support.html">Support</a>
         </div>
@@ -78,5 +874,438 @@
       </div>
     </div>
   </footer>
+
+  <!-- Batches popup (Receive & count step) -->
+  <div class="mock-modal-overlay" id="mock-batches-modal" hidden>
+    <div class="mock-modal" role="dialog" aria-modal="true" aria-labelledby="mock-batches-title">
+      <div class="mock-modal-head">
+        <div>
+          <h4 id="mock-batches-title">Adjust expiry batches</h4>
+          <p class="mock-modal-sub" id="mock-batches-sub">Tim's Cookies — Case · 80</p>
+        </div>
+        <button type="button" class="mock-modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="mock-modal-table">
+        <div class="mock-modal-thead">
+          <span>Expires</span>
+          <span>Batch #</span>
+          <span>On hand</span>
+          <span>Committed</span>
+          <span>Available</span>
+          <span></span>
+        </div>
+        <div class="mock-modal-tbody"></div>
+      </div>
+      <div class="mock-modal-foot">
+        <button type="button" class="mock-modal-add">Add batch</button>
+        <div class="mock-modal-total">
+          <span>Total on hand: <b>5</b></span>
+          <button type="button" class="mock-modal-apply">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sticky header shadow on scroll
+    (function () {
+      var header = document.querySelector('header');
+      if (!header) return;
+      var update = function () {
+        if (window.scrollY > 8) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+
+    // Feature visualizations — animate on scroll
+    (function () {
+      var vizzes = document.querySelectorAll('.viz');
+      if (!vizzes.length) return;
+      function countUp(el, to, duration) {
+        var start = null;
+        var from = 0;
+        function tick(ts) {
+          if (start === null) start = ts;
+          var t = Math.min(1, (ts - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(from + (to - from) * eased);
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      function activate(viz) {
+        viz.classList.add('is-active');
+        viz.querySelectorAll('[data-count]').forEach(function (n) {
+          var target = parseFloat(n.getAttribute('data-count')) || 0;
+          countUp(n, target, 1200);
+        });
+      }
+      if (!('IntersectionObserver' in window)) {
+        vizzes.forEach(activate);
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            activate(e.target);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      vizzes.forEach(function (v) { io.observe(v); });
+    })();
+
+    // How-it-works step tabs
+    (function () {
+      var tabs = document.querySelectorAll('.step-tab');
+      var panels = document.querySelectorAll('.step-panels .step-row');
+      if (!tabs.length || !panels.length) return;
+      var auto = null;
+      var userInteracted = false;
+      function activate(step) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-step') === step;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.getAttribute('data-step') === step);
+        });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          userInteracted = true;
+          if (auto) { clearInterval(auto); auto = null; }
+          activate(t.getAttribute('data-step'));
+        });
+      });
+      auto = setInterval(function () {
+        if (userInteracted) return;
+        var current = document.querySelector('.step-tab.is-active');
+        var next = current && current.nextElementSibling;
+        if (!next || !next.classList.contains('step-tab')) next = tabs[0];
+        activate(next.getAttribute('data-step'));
+      }, 6000);
+    })();
+
+    // Mock dashboard interactivity
+    (function () {
+      function syncPoCard(qtyEl) {
+        var card = qtyEl.closest('.mock-po-card');
+        if (!card) return;
+        var n = parseInt(qtyEl.querySelector('b').textContent, 10);
+        var max = parseInt(qtyEl.getAttribute('data-max') || '0', 10);
+        var label = card.querySelector('.mock-po-progress-label');
+        var fill = card.querySelector('.mock-progress-fill');
+        if (label) {
+          var of = parseInt(label.getAttribute('data-of') || max, 10);
+          label.querySelector('b').textContent = n;
+        }
+        if (fill && max > 0) {
+          var pct = Math.min(100, Math.round((n / max) * 100));
+          fill.style.width = pct + '%';
+          if (pct >= 100) fill.classList.add('mock-progress-done');
+          else fill.classList.remove('mock-progress-done');
+        }
+      }
+
+      function wireStepper(qty) {
+        var display = qty.querySelector('b');
+        var btns = qty.querySelectorAll('button');
+        btns[0].addEventListener('click', function () {
+          var n = Math.max(0, parseInt(display.textContent, 10) - 1);
+          display.textContent = n;
+          syncPoCard(qty);
+        });
+        btns[1].addEventListener('click', function () {
+          var max = parseInt(qty.getAttribute('data-max') || '999', 10);
+          var n = Math.min(max, parseInt(display.textContent, 10) + 1);
+          display.textContent = n;
+          syncPoCard(qty);
+        });
+      }
+
+      document.querySelectorAll('.mock-qty').forEach(wireStepper);
+
+      document.querySelectorAll('.mock-order-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var qtyCell = btn.previousElementSibling;
+          if (qtyCell && qtyCell.classList.contains('mock-num')) {
+            var stepper = document.createElement('div');
+            stepper.className = 'mock-qty';
+            stepper.innerHTML = '<button type="button" aria-label="Decrease">−</button><b>1</b><button type="button" aria-label="Increase">+</button>';
+            qtyCell.replaceWith(stepper);
+            wireStepper(stepper);
+          }
+          var pill = document.createElement('span');
+          pill.className = 'mock-pill mock-pill-info';
+          pill.textContent = 'Ordered';
+          btn.replaceWith(pill);
+        });
+      });
+
+      // PO tabs
+      document.querySelectorAll('.mock-po').forEach(function (po) {
+        var tabs = po.querySelectorAll('.mock-po-tab');
+        var panes = po.querySelectorAll('.mock-po-pane');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) { t.classList.remove('is-active'); });
+            tab.classList.add('is-active');
+            var target = tab.getAttribute('data-po');
+            panes.forEach(function (p) {
+              p.hidden = p.getAttribute('data-po-pane') !== target;
+            });
+          });
+        });
+      });
+
+      // Save buttons — in Check rows, mark the row as checked; in PO cards, flip to Ready pill
+      document.querySelectorAll('.mock-save-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var checkRow = btn.closest('.mock-check-row');
+          if (checkRow) {
+            var box = checkRow.querySelector('.mock-check-box');
+            if (box && !box.classList.contains('is-checked')) box.click();
+            return;
+          }
+          var pill = document.createElement('span');
+          pill.className = 'mock-pill mock-pill-ok';
+          pill.textContent = 'Ready';
+          btn.replaceWith(pill);
+        });
+      });
+
+      // Batches popup
+      (function () {
+        var modal = document.getElementById('mock-batches-modal');
+        if (!modal) return;
+        var sub = modal.querySelector('#mock-batches-sub');
+        var openers = document.querySelectorAll('.mock-batches-btn');
+        var closeBtn = modal.querySelector('.mock-modal-close');
+        function open(label) {
+          if (label && sub) sub.textContent = label;
+          modal.hidden = false;
+          requestAnimationFrame(function () { modal.classList.add('is-open'); });
+        }
+        function close() {
+          modal.classList.remove('is-open');
+          setTimeout(function () { modal.hidden = true; }, 180);
+        }
+        openers.forEach(function (b) {
+          b.addEventListener('click', function () { open(b.getAttribute('data-product')); });
+        });
+        closeBtn.addEventListener('click', close);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) close();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) close();
+        });
+      })();
+
+      // Batches modal
+      var modal = document.getElementById('mock-batches-modal');
+      if (modal) {
+        var sub = document.getElementById('mock-batches-sub');
+        var tbody = modal.querySelector('.mock-modal-tbody');
+        var totalEl = modal.querySelector('.mock-modal-total b');
+        var sourceRow = null;
+        var sourceBtn = null;
+
+        var batchState = {
+          "Tim's Cookies — Case · 80": [
+            { month: 'Jun', day: '5', year: '2026', days: '12 days left', qty: 4, expiring: true }
+          ],
+          "Chocolate Bars — White · Case 30": [
+            { month: 'Jun', day: '3', year: '2026', days: '10 days left', qty: 4, expiring: true },
+            { month: 'Sep', day: '15', year: '2026', days: '114 days left', qty: 1, expiring: false }
+          ]
+        };
+
+        function updateButtonLabel(btn) {
+          if (!btn) return;
+          var key = btn.getAttribute('data-product');
+          var n = (batchState[key] || []).length;
+          btn.textContent = 'Batches (' + n + ')';
+        }
+
+        function recomputeTotal() {
+          if (!totalEl) return;
+          var sum = 0;
+          tbody.querySelectorAll('.mock-qty b').forEach(function (b) {
+            sum += parseInt(b.textContent, 10) || 0;
+          });
+          totalEl.textContent = sum;
+        }
+
+        function renderRow(batch) {
+          var row = document.createElement('div');
+          row.className = 'mock-modal-row' + (batch.expiring ? ' is-expiring' : '');
+          row.innerHTML =
+            '<div class="mock-modal-date">' +
+              '<span class="mock-modal-dateinput">' + batch.month + '</span>' +
+              '<span class="mock-modal-dateinput">' + batch.day + '</span>' +
+              '<span class="mock-modal-dateinput">' + batch.year + '</span>' +
+              '<em>' + batch.days + '</em>' +
+            '</div>' +
+            '<input type="text" class="mock-modal-input" placeholder="(optional)" />' +
+            '<div class="mock-qty" data-qty="' + batch.qty + '">' +
+              '<button type="button" aria-label="Decrease">−</button>' +
+              '<b>' + batch.qty + '</b>' +
+              '<button type="button" aria-label="Increase">+</button>' +
+            '</div>' +
+            '<span class="mock-num">0</span>' +
+            '<span class="mock-num">' + batch.qty + '</span>' +
+            '<button type="button" class="mock-modal-remove">Remove</button>';
+          var qty = row.querySelector('.mock-qty');
+          wireStepper(qty);
+          qty.querySelectorAll('button').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var n = parseInt(qty.querySelector('b').textContent, 10) || 0;
+              var key = sourceBtn && sourceBtn.getAttribute('data-product');
+              if (key && batchState[key]) {
+                var idx = Array.prototype.indexOf.call(tbody.children, row);
+                if (idx >= 0 && batchState[key][idx]) {
+                  batchState[key][idx].qty = n;
+                  row.children[4].textContent = n;
+                }
+              }
+              recomputeTotal();
+            });
+          });
+          return row;
+        }
+
+        function populateModal(key) {
+          tbody.innerHTML = '';
+          (batchState[key] || []).forEach(function (b) {
+            tbody.appendChild(renderRow(b));
+          });
+          recomputeTotal();
+        }
+
+        var openModal = function (productLabel, row, btn) {
+          if (productLabel && sub) sub.textContent = productLabel;
+          sourceRow = row || null;
+          sourceBtn = btn || null;
+          populateModal(productLabel);
+          modal.hidden = false;
+          requestAnimationFrame(function () { modal.classList.add('is-open'); });
+        };
+        var closeModal = function () {
+          modal.classList.remove('is-open');
+          setTimeout(function () { modal.hidden = true; }, 180);
+        };
+
+        document.querySelectorAll('.mock-batches-btn').forEach(function (btn) {
+          updateButtonLabel(btn);
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            openModal(btn.getAttribute('data-product'), btn.closest('.mock-check-row'), btn);
+          });
+        });
+
+        modal.querySelector('.mock-modal-close').addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) closeModal();
+        });
+
+        var applyBtn = modal.querySelector('.mock-modal-apply');
+        if (applyBtn) {
+          applyBtn.addEventListener('click', function () {
+            var row = sourceRow;
+            closeModal();
+            if (row) {
+              var box = row.querySelector('.mock-check-box');
+              if (box && !box.classList.contains('is-checked')) box.click();
+            }
+          });
+        }
+
+        tbody.addEventListener('click', function (e) {
+          if (!(e.target.classList && e.target.classList.contains('mock-modal-remove'))) return;
+          var row = e.target.closest('.mock-modal-row');
+          if (!row) return;
+          var idx = Array.prototype.indexOf.call(tbody.children, row);
+          var key = sourceBtn && sourceBtn.getAttribute('data-product');
+          if (key && batchState[key] && idx >= 0) batchState[key].splice(idx, 1);
+          row.remove();
+          updateButtonLabel(sourceBtn);
+          recomputeTotal();
+        });
+
+        var addBtn = modal.querySelector('.mock-modal-add');
+        if (addBtn) {
+          addBtn.addEventListener('click', function () {
+            var key = sourceBtn && sourceBtn.getAttribute('data-product');
+            var newBatch = { month: 'Jan', day: '1', year: '2027', days: 'new batch', qty: 1, expiring: false };
+            if (key) {
+              batchState[key] = batchState[key] || [];
+              batchState[key].push(newBatch);
+            }
+            tbody.appendChild(renderRow(newBatch));
+            updateButtonLabel(sourceBtn);
+            recomputeTotal();
+          });
+        }
+      }
+
+      // Check row checkboxes — fade + send to bottom on check
+      document.querySelectorAll('.mock-check-box').forEach(function (box) {
+        box.addEventListener('click', function () {
+          var row = box.closest('.mock-check-row');
+          var checked = box.classList.toggle('is-checked');
+          if (!row) return;
+          if (checked) {
+            row.classList.remove('needs-check');
+            row.classList.add('is-done');
+            setTimeout(function () {
+              row.parentNode.appendChild(row);
+            }, 220);
+          } else {
+            row.classList.remove('is-done');
+          }
+        });
+      });
+    })();
+
+    // Exclusive accordions: only one <details> open per container
+    (function () {
+      document.querySelectorAll('.faq, .mini-features').forEach(function (group) {
+        var items = group.querySelectorAll('details');
+        items.forEach(function (d) {
+          d.addEventListener('toggle', function () {
+            if (!d.open) return;
+            items.forEach(function (other) {
+              if (other !== d && other.open) other.open = false;
+            });
+          });
+        });
+      });
+    })();
+
+    // Reveal on scroll
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>

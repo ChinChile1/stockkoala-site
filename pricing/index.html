@@ -13,10 +13,10 @@
       <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="/SK-Koala.webp" alt="" class="logo-icon"><img src="/SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
       <nav>
         <a href="/pricing/">Pricing</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/data-deletion.html">Data Deletion</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
         <a href="/support.html">Support</a>
+        <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
       </nav>
     </div>
   </header>
@@ -286,6 +286,46 @@
         </div>
 
         <p class="pricing-note">All paid plans include a 14-day free trial. Cancel anytime from your Shopify admin. Prices billed monthly via Shopify.</p>
+
+        <p class="teaser-link" style="margin-top:20px">
+          Not sure which plan fits? <a href="https://calendar.app.google/iLuTeaUxQC3u89CdA" target="_blank" rel="noopener">Book a 1:1 onboarding call →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Pricing FAQ</span>
+          <h2>Common questions about plans &amp; billing.</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>How does the free trial work?</summary>
+            <div class="faq-body">Every paid plan (Growth, Pro, Business) starts with 14 days free. You won't be charged until day 15. Cancel anytime from your Shopify admin and you won't be billed.</div>
+          </details>
+          <details>
+            <summary>Can I switch plans later?</summary>
+            <div class="faq-body">Yes — upgrade or downgrade anytime from inside StockKoala. Shopify prorates the difference automatically.</div>
+          </details>
+          <details>
+            <summary>How is billing handled?</summary>
+            <div class="faq-body">Billing runs through Shopify and appears on your regular monthly Shopify invoice. We never see your card.</div>
+          </details>
+          <details>
+            <summary>Is there a discount for annual billing?</summary>
+            <div class="faq-body">Not today — Shopify's App Store handles billing monthly. If that changes, we'll update this page.</div>
+          </details>
+          <details>
+            <summary>What counts as an "employee" on the Starter plan?</summary>
+            <div class="faq-body">Anyone with a badge ID who logs into StockKoala to scan or check inventory. The Starter plan supports 1 employee — every paid plan is unlimited.</div>
+          </details>
+          <details>
+            <summary>Do you offer custom or enterprise pricing?</summary>
+            <div class="faq-body">For multi-store operators or high-volume merchants, yes. <a href="https://calendar.app.google/iLuTeaUxQC3u89CdA" target="_blank" rel="noopener">Book a call</a> and we'll scope it with you.</div>
+          </details>
+        </div>
       </div>
     </section>
   </main>
@@ -296,8 +336,10 @@
         <div class="footer-brand"><img src="/SK-TextLogo.webp" alt="StockKoala" class="footer-logo"></div>
         <div class="footer-links">
           <a href="/pricing/">Pricing</a>
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/terms.html">Terms of Service</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
           <a href="/data-deletion.html">Data Deletion</a>
           <a href="/support.html">Support</a>
         </div>
@@ -307,6 +349,31 @@
   </footer>
 
   <script>
+    (function () {
+      var header = document.querySelector('header');
+      if (!header) return;
+      var update = function () {
+        if (window.scrollY > 8) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+
+    (function () {
+      document.querySelectorAll('.faq, .mini-features').forEach(function (group) {
+        var items = group.querySelectorAll('details');
+        items.forEach(function (d) {
+          d.addEventListener('toggle', function () {
+            if (!d.open) return;
+            items.forEach(function (other) {
+              if (other !== d && other.open) other.open = false;
+            });
+          });
+        });
+      });
+    })();
+
     (function () {
       var syncing = false;
       document.querySelectorAll('details.plan-group').forEach(function (el) {

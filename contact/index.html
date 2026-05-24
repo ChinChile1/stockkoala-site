@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — StockKoala</title>
+  <meta name="description" content="Get in touch with StockKoala. Book a free 1:1 onboarding call or send us a message — we usually reply within one business day.">
+
+  <meta property="og:title" content="Contact StockKoala">
+  <meta property="og:description" content="Book a free 1:1 onboarding call or send us a message. We usually reply within one business day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stockkoala.com/contact/">
+  <meta property="og:image" content="https://stockkoala.com/SK-Full-Logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/webp" href="/SK-Koala.webp">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="/SK-Koala.webp" alt="" class="logo-icon"><img src="/SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
+      <nav>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/support.html">Support</a>
+        <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="container">
+        <h1>Let's talk.</h1>
+        <p>Book a free 1:1 onboarding call, or send a note. We usually reply within one business day.</p>
+      </div>
+    </section>
+
+    <div class="contact-grid">
+      <!-- LEFT: Book a call -->
+      <div class="contact-block" id="book">
+        <h2>Book a 1:1 onboarding call</h2>
+        <p>Free, 30 minutes, no pitch. Bring your Shopify store and your questions — we'll walk through setup, batch tracking, forecasting, whatever you want to see.</p>
+
+        <a href="https://calendar.app.google/iLuTeaUxQC3u89CdA" target="_blank" rel="noopener" class="btn" style="width:100%;justify-content:center;margin-bottom:16px">
+          Open the booking calendar <span class="btn-arrow">→</span>
+        </a>
+        <p style="font-size:13px;color:var(--muted-2);text-align:center;margin:0">Opens our Google calendar in a new tab. Pick any open slot.</p>
+      </div>
+
+      <!-- RIGHT: Contact form -->
+      <div class="contact-block">
+        <h2>Send a message</h2>
+        <p>Questions, feedback, partnerships, or just curious. Hit send and we'll get back to you.</p>
+
+        <form class="contact-form" action="https://formspree.io/f/mkoezzyr" method="POST">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="store">Shopify store URL <span style="color:var(--muted-2);font-weight:400">(optional)</span></label>
+            <input type="text" id="store" name="store" placeholder="your-store.myshopify.com" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <!-- Formspree honeypot -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+          <button type="submit" class="btn">Send message <span class="btn-arrow">→</span></button>
+        </form>
+
+        <div class="contact-direct">
+          Prefer email? Reach us directly at <a href="mailto:support@stockkoala.com">support@stockkoala.com</a>.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand"><img src="/SK-TextLogo.webp" alt="StockKoala" class="footer-logo"></div>
+        <div class="footer-links">
+          <a href="/pricing/">Pricing</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="/data-deletion.html">Data Deletion</a>
+          <a href="/support.html">Support</a>
+        </div>
+        <div class="footer-contact">support@stockkoala.com</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('header');
+      if (!header) return;
+      var update = function () {
+        if (window.scrollY > 8) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+  </script>
+</body>
+</html>
