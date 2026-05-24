@@ -587,6 +587,11 @@ img.mock-thumb-lg {
   color: #1a5a99;
 }
 
+.mock-pill-purple {
+  background: #ede4f5;
+  color: #6a3a85;
+}
+
 .mock-qty {
   display: inline-flex;
   align-items: center;
@@ -1422,33 +1427,58 @@ img.mock-thumb-lg {
   stroke-dashoffset: 0;
 }
 
-.viz-line-raw {
-  transition-delay: 0.1s;
+.viz-cover-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  font-weight: 700;
+  margin-top: 6px;
 }
 
-.viz-line-green {
-  transition-delay: 0.5s;
+.viz-line-cover {
+  transition-delay: 0.2s;
 }
 
-.viz-stockout,
-.viz-stockout-label,
-.viz-area-green {
-  transition: opacity 0.5s ease;
+.viz-cover-current {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
 }
 
-.viz.is-active .viz-stockout {
-  opacity: 0.55;
-  transition-delay: 0.3s;
+.viz-cover-current span {
+  color: var(--green);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.viz.is-active .viz-stockout-label {
+.viz-cover-threshold,
+.viz-cover-threshold-label,
+.viz-cover-pin,
+.viz-cover-pin-line,
+.viz-cover-pin-label,
+.viz-area-cover {
+  transition: opacity 0.45s ease;
+}
+
+.viz.is-active .viz-cover-threshold,
+.viz.is-active .viz-cover-threshold-label {
   opacity: 1;
-  transition-delay: 0.4s;
+  transition-delay: 0.15s;
 }
 
-.viz.is-active .viz-area-green {
+.viz.is-active .viz-area-cover {
   opacity: 1;
-  transition-delay: 1.4s;
+  transition-delay: 1.3s;
+}
+
+.viz.is-active .viz-cover-pin,
+.viz.is-active .viz-cover-pin-line,
+.viz.is-active .viz-cover-pin-label {
+  opacity: 1;
+  transition-delay: 1.5s;
 }
 
 .viz-callout {
@@ -1618,7 +1648,7 @@ img.mock-thumb-lg {
 /* Three-way match viz */
 .viz-match-cols {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
   margin-bottom: 20px;
 }
@@ -1717,6 +1747,92 @@ img.mock-thumb-lg {
   justify-content: center;
   font-weight: 700;
   font-size: 13px;
+}
+
+/* Checks & counts viz */
+.viz-checks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.viz-checks-row {
+  display: grid;
+  grid-template-columns: 18px 28px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease, background 0.25s ease;
+  transition-delay: calc(0.3s + (var(--i) * 0.12s));
+}
+
+.viz.is-active .viz-checks-row {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.viz-checks-row.viz-checks-done {
+  background: var(--bg-soft);
+  opacity: 0.5;
+  transition-delay: 0s;
+}
+
+.viz-checks-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--muted-2);
+  border-radius: 3px;
+  background: #fff;
+  position: relative;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.viz-checks-row.viz-checks-done .viz-checks-box {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.viz-checks-row.viz-checks-done .viz-checks-box::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.viz-checks-row .mock-thumb {
+  width: 28px;
+  height: 28px;
+}
+
+.viz-checks-info {
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.viz-checks-info strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viz-checks-info span {
+  font-size: 11px;
+  color: var(--muted-2);
 }
 
 /* Inventory health viz */

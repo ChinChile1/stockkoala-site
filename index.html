@@ -461,34 +461,31 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-eyebrow">What's inside</span>
-          <h2>Built for the way real stores actually run.</h2>
-          <p>Not a generic inventory app with Shopify slapped on top. Every feature is designed around how merchants actually count, restock, and ship.</p>
+          <h2>Built for imperfect inventory.</h2>
+          <p>Stockouts happen. Counts drift. Shipments arrive incomplete. Expiration matters. StockKoala keeps Shopify aligned with reality.</p>
         </div>
 
         <div class="feature-row reveal">
           <div class="feature-copy">
             <span class="feature-tag">Plan &amp; forecast</span>
-            <h3>The planning hub that knows when you were sold out.</h3>
-            <p>Every product on one page — sales velocity, seasonality, batch expiration, days-of-cover. A daily inventory snapshot tracks how many days each SKU was <em>actually</em> sold out, so stockout periods don't drag your velocity down and force you to under-order forever. When the timing's right, the page tells you — and a single click drafts the PO.</p>
+            <h3>Know what to order, and when.</h3>
+            <p>See every SKU in one place with sales velocity, seasonality, days of cover, and expiration risk. StockKoala tells you when you are about to run out, then lets you add items to a draft PO in one click.</p>
             <ul>
-              <li>Snapshot-aware velocity — stockout days don't tank your numbers</li>
-              <li>Seasonality and expiration baked into every recommendation</li>
-              <li>Per-product reorder timing — knows <em>when</em> to order, not just <em>what</em></li>
-              <li>One click moves a product into a draft PO, ready to assign</li>
+              <li>Reorder timing per product, based on days of cover</li>
+              <li>Seasonality and expiration risk included in planning</li>
+              <li>One page to decide what to buy next</li>
+              <li>One click sends items to a draft PO, ready to assign</li>
             </ul>
           </div>
           <div class="feature-visual">
-            <div class="viz viz-velocity" data-viz="velocity" aria-label="Stockout-aware velocity chart">
+            <div class="viz viz-cover" data-viz="cover" aria-label="Days of cover forecast chart">
               <div class="viz-head">
-                <span class="viz-title">Daily velocity</span>
-                <div class="viz-legend">
-                  <span class="viz-legend-item"><span class="viz-swatch viz-swatch-gray"></span>Raw</span>
-                  <span class="viz-legend-item"><span class="viz-swatch viz-swatch-green"></span>Snapshot-corrected</span>
-                </div>
+                <span class="viz-title">Days of cover · Tim's Cookies</span>
+                <span class="viz-cover-current">Current cover: <span data-count="38">0</span> days</span>
               </div>
               <svg class="viz-chart" viewBox="0 0 520 240" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
-                  <linearGradient id="vizGreenFill" x1="0" x2="0" y1="0" y2="1">
+                  <linearGradient id="vizCoverFill" x1="0" x2="0" y1="0" y2="1">
                     <stop offset="0%" stop-color="#34a853" stop-opacity="0.18"/>
                     <stop offset="100%" stop-color="#34a853" stop-opacity="0"/>
                   </linearGradient>
@@ -497,21 +494,26 @@
                 <line x1="0" y1="60" x2="520" y2="60" stroke="#eef0ee" stroke-width="1"/>
                 <line x1="0" y1="120" x2="520" y2="120" stroke="#eef0ee" stroke-width="1"/>
                 <line x1="0" y1="180" x2="520" y2="180" stroke="#eef0ee" stroke-width="1"/>
-                <!-- Stockout zone -->
-                <rect class="viz-stockout" x="200" y="20" width="120" height="200" fill="#fde2e2" opacity="0"/>
-                <text class="viz-stockout-label" x="260" y="40" text-anchor="middle" fill="#a91e1e" font-size="11" font-weight="700" opacity="0">SOLD OUT</text>
-                <!-- Raw (gray) line — decays after stockout -->
-                <path class="viz-line viz-line-raw" d="M 0,90 L 60,82 L 120,88 L 180,80 L 200,84 L 320,150 L 380,170 L 440,182 L 520,195"
-                  fill="none" stroke="#bdbdbd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/>
-                <!-- Green corrected line — holds steady -->
-                <path class="viz-line viz-line-green" d="M 0,90 L 60,82 L 120,88 L 180,80 L 200,84 L 320,82 L 380,80 L 440,84 L 520,82"
+                <!-- Reorder threshold (14 days) -->
+                <line class="viz-cover-threshold" x1="0" y1="170" x2="520" y2="170" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" opacity="0"/>
+                <text class="viz-cover-threshold-label" x="510" y="163" text-anchor="end" fill="#8a5a06" font-size="10" font-weight="700" opacity="0">REORDER POINT · 14d</text>
+                <!-- Days of cover descending line -->
+                <path class="viz-line viz-line-cover" d="M 0,40 L 90,68 L 180,98 L 270,128 L 360,170 L 450,196 L 520,210"
                   fill="none" stroke="#34a853" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/>
-                <path class="viz-area-green" d="M 0,90 L 60,82 L 120,88 L 180,80 L 200,84 L 320,82 L 380,80 L 440,84 L 520,82 L 520,240 L 0,240 Z"
-                  fill="url(#vizGreenFill)" opacity="0"/>
+                <path class="viz-area-cover" d="M 0,40 L 90,68 L 180,98 L 270,128 L 360,170 L 450,196 L 520,210 L 520,240 L 0,240 Z"
+                  fill="url(#vizCoverFill)" opacity="0"/>
+                <!-- Reorder marker -->
+                <circle class="viz-cover-pin" cx="360" cy="170" r="7" fill="#fff" stroke="#34a853" stroke-width="3" opacity="0"/>
+                <line class="viz-cover-pin-line" x1="360" y1="170" x2="360" y2="220" stroke="#34a853" stroke-width="1.5" stroke-dasharray="3 3" opacity="0"/>
+                <text class="viz-cover-pin-label" x="360" y="234" text-anchor="middle" fill="#34a853" font-size="11" font-weight="700" opacity="0">In 24 days · Order PO</text>
               </svg>
+              <div class="viz-cover-axis">
+                <span>Today</span>
+                <span>Days from today →</span>
+              </div>
               <div class="viz-callout">
-                <span class="viz-callout-num" data-count="2">0</span>
-                <span class="viz-callout-label">days accuracy on reorder timing</span>
+                <span class="viz-callout-num" data-count="24">0</span>
+                <span class="viz-callout-label">days until you need to reorder</span>
               </div>
             </div>
           </div>
@@ -520,19 +522,19 @@
         <div class="feature-row reverse reveal">
           <div class="feature-copy">
             <span class="feature-tag">Purchase orders</span>
-            <h3>POs that route themselves. Receipts that update your pricing.</h3>
-            <p>Push a draft to a full PO, assign it to the employee responsible, and they see only the items they're buying — no clutter, no cross-talk. When supplier receipts come back, attach them to the PO and StockKoala auto-links each receipt line to the products you just ordered. From the receipt viewer, the admin updates Shopify cost &amp; sell prices for every linked product in one move.</p>
+            <h3>Buy faster. Stay organized. Update Shopify from receipts.</h3>
+            <p>Keep purchasing organized without spreadsheets. Employees work from focused buying lists, receipts auto-link to products, and managers update Shopify cost and pricing inside the app.</p>
             <ul>
-              <li>Assign POs to the employee who actually places the order</li>
-              <li>Each buyer sees only their own items — clean, focused queues</li>
-              <li>Receipts auto-link to recently-ordered products (or override manually)</li>
-              <li>Update Shopify cost &amp; sell prices straight from the receipt</li>
+              <li>Employees work from focused buying lists, while you track the PO as a whole</li>
+              <li>Upload receipts and auto-link to the products that were purchased (manual override available)</li>
+              <li>Update Shopify cost and pricing in-app, with landed-cost and currency tools</li>
+              <li>Progress bars per product, plus overall PO progress</li>
             </ul>
           </div>
           <div class="feature-visual">
             <div class="viz viz-flow" data-viz="po-flow" aria-label="PO receipt to Shopify pricing flow">
               <div class="viz-head">
-                <span class="viz-title">Receipt → Shopify pricing</span>
+                <span class="viz-title">Receipt → Shopify cost and price</span>
               </div>
               <div class="viz-flow-stages">
                 <div class="viz-flow-card viz-flow-po">
@@ -578,25 +580,21 @@
         <div class="feature-row reveal">
           <div class="feature-copy">
             <span class="feature-tag">Receiving</span>
-            <h3>Three numbers reconciled in minutes: ordered, purchased, received.</h3>
-            <p>Your checker opens Receiving mode and sees, per product, how many units were <em>ordered</em>, how many were <em>invoiced on the receipt</em>, and how many they just unpacked. Variances are obvious before product hits your shelves. The count posts straight to Shopify, and the PO auto-completes the moment every line reconciles.</p>
+            <h3>Know what to expect, confirm what arrived.</h3>
+            <p>Receiving mode shows what you purchased (what to expect) next to what you received. Fix variances while you unpack, then sync the final count to Shopify automatically.</p>
             <ul>
-              <li>Ordered vs purchased vs received — side by side, per product</li>
-              <li>Counts post to Shopify automatically — no manual entry</li>
-              <li>PO closes itself the moment every line reconciles</li>
-              <li>Partial shipments tracked cleanly across multiple receives</li>
+              <li>Purchased vs received, per product</li>
+              <li>Variances are obvious while unpacking</li>
+              <li>Partial shipments tracked across multiple receives</li>
+              <li>PO auto-completes when everything is received</li>
             </ul>
           </div>
           <div class="feature-visual">
             <div class="viz viz-match" data-viz="match" aria-label="Three-way match reconciliation">
               <div class="viz-head">
-                <span class="viz-title">Three-way reconciliation</span>
+                <span class="viz-title">Purchased vs received</span>
               </div>
               <div class="viz-match-cols">
-                <div class="viz-match-col">
-                  <span class="viz-match-label">Ordered</span>
-                  <span class="viz-match-num" data-count="48">0</span>
-                </div>
                 <div class="viz-match-col">
                   <span class="viz-match-label">Purchased</span>
                   <span class="viz-match-num" data-count="48">0</span>
@@ -619,14 +617,93 @@
 
         <div class="feature-row reverse reveal">
           <div class="feature-copy">
-            <span class="feature-tag">Counts &amp; health</span>
-            <h3>Stay accurate after the boxes are gone.</h3>
-            <p>Schedule daily section checks — your team walks an aisle, hand-counts low-stock items, and Shopify is corrected on the spot. Expiring batches surface before they ship so you can pull them. Every decrease is tagged with a reason (damage, expiration, or missing), and every action is logged per employee — so your shrinkage reports tell you <em>what</em> and <em>who</em>, not just <em>how much</em>.</p>
+            <span class="feature-tag">Checks &amp; counts</span>
+            <h3>Keep counts accurate, so you stop overselling.</h3>
+            <p>See low stock and expiring items, then run fast bin checks to keep Shopify accurate. Verified items stay checked until inventory changes.</p>
             <ul>
-              <li>Scheduled section checks for low-stock and fast-movers</li>
-              <li>Expiry alerts so batches get pulled before they ship</li>
-              <li>Reduction reason codes — damage, expiration, or missing</li>
-              <li>Per-employee audit log + inventory-health reports, overall and per product</li>
+              <li>Low-stock and expiring items surfaced automatically</li>
+              <li>Bin-based checks for fast, consistent walkthroughs</li>
+              <li>Verified items stay checked until inventory changes</li>
+              <li>Scheduled section checks on any cadence</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="viz viz-checks" data-viz="checks" aria-label="Section check sample">
+              <div class="viz-head">
+                <span class="viz-title">Section check · Aisle 3</span>
+              </div>
+              <div class="viz-checks-list">
+                <div class="viz-checks-row" style="--i:1">
+                  <span class="viz-checks-box" aria-hidden="true"></span>
+                  <img class="mock-thumb" src="screenshots/Black-t-shirt.png" alt="">
+                  <div class="viz-checks-info">
+                    <strong>Tim's T-shirts · Black / L</strong>
+                    <span>Bin L01 · 2 units</span>
+                  </div>
+                  <div class="mock-qty" data-qty="2">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>2</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                </div>
+                <div class="viz-checks-row" style="--i:2">
+                  <span class="viz-checks-box" aria-hidden="true"></span>
+                  <img class="mock-thumb" src="screenshots/Cookie.png" alt="">
+                  <div class="viz-checks-info">
+                    <strong>Tim's Cookies · Case 80</strong>
+                    <span>Bin S02 · expires in 12 days</span>
+                  </div>
+                  <div class="mock-qty" data-qty="14">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>14</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                </div>
+                <div class="viz-checks-row" style="--i:3">
+                  <span class="viz-checks-box" aria-hidden="true"></span>
+                  <img class="mock-thumb" src="screenshots/Hat.png" alt="">
+                  <div class="viz-checks-info">
+                    <strong>Baseball Cap</strong>
+                    <span>Bin L06 · 10 units</span>
+                  </div>
+                  <div class="mock-qty" data-qty="10">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>10</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                </div>
+                <div class="viz-checks-row" style="--i:4">
+                  <span class="viz-checks-box" aria-hidden="true"></span>
+                  <img class="mock-thumb" src="screenshots/White-Chocolate.png" alt="">
+                  <div class="viz-checks-info">
+                    <strong>Chocolate Bars · White</strong>
+                    <span>Bin S03 · 8 units</span>
+                  </div>
+                  <div class="mock-qty" data-qty="8">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <b>8</b>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="viz-callout">
+                <span class="viz-callout-num" data-count="4">0</span>
+                <span class="viz-callout-label">SKUs flagged today</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row reveal">
+          <div class="feature-copy">
+            <span class="feature-tag">Reports &amp; insights</span>
+            <h3>Understand your inventory, stop losing money.</h3>
+            <p>See your inventory health at a glance, then drill down by product to fix issues fast. Track losses from damage, expiration, or missing inventory, and see exactly who made each change.</p>
+            <ul>
+              <li>Inventory value at cost and retail, at a glance</li>
+              <li>Health scorecard: shrink rate, loss trend, cost impact</li>
+              <li>Shrink breakdown by reason: damaged, expired, missing</li>
+              <li>Alerts for unusual inventory changes</li>
             </ul>
           </div>
           <div class="feature-visual">
@@ -935,12 +1012,25 @@
         }
         requestAnimationFrame(tick);
       }
+      function runChecksSequence(viz) {
+        var list = viz.querySelector('.viz-checks-list');
+        if (!list) return;
+        var rows = Array.prototype.slice.call(list.querySelectorAll('.viz-checks-row'));
+        var toCheck = rows.slice(0, rows.length - 1);
+        toCheck.forEach(function (row, idx) {
+          setTimeout(function () {
+            row.classList.add('viz-checks-done');
+            setTimeout(function () { list.appendChild(row); }, 260);
+          }, 1400 + idx * 900);
+        });
+      }
       function activate(viz) {
         viz.classList.add('is-active');
         viz.querySelectorAll('[data-count]').forEach(function (n) {
           var target = parseFloat(n.getAttribute('data-count')) || 0;
           countUp(n, target, 1200);
         });
+        if (viz.classList.contains('viz-checks')) runChecksSequence(viz);
       }
       if (!('IntersectionObserver' in window)) {
         vizzes.forEach(activate);
