@@ -3096,6 +3096,11 @@ footer {
     margin-left: 12px;
   }
 
+  /* Nudge Reports & Insights card to visually balance with siblings */
+  .feature-visual .viz-health {
+    transform: translateX(-6px);
+  }
+
   .viz-callout {
     justify-content: center;
     text-align: center;
