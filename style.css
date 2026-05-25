@@ -2387,6 +2387,16 @@ img.mock-thumb-lg {
   color: #fff;
 }
 
+.cta-band .hero-meta,
+.cta-band .hero-meta strong {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+}
+
+.cta-band .hero-meta strong {
+  color: #fff;
+}
+
 /* About */
 .about-hero {
   padding: 80px 0 40px;
