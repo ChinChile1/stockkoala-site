@@ -3081,11 +3081,19 @@ footer {
   }
 
   /* Center viz card chrome on mobile */
-  .viz-head {
+  .viz .viz-head {
     justify-content: center;
     flex-wrap: wrap;
     gap: 6px;
     text-align: center;
+  }
+
+  .viz .viz-donut-legend li {
+    justify-content: center;
+  }
+
+  .viz .viz-donut-legend strong {
+    margin-left: 12px;
   }
 
   .viz-callout {
