@@ -3019,25 +3019,39 @@ footer {
   }
 
   /* Viz cards — tighten + center contents on mobile */
+  .feature-row {
+    align-items: stretch;
+    justify-items: stretch;
+  }
+
+  .feature-visual {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
   .viz {
     padding: 18px;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
   }
 
   .viz-health-body {
     grid-template-columns: 1fr;
     gap: 18px;
-    justify-items: center;
-    text-align: left;
   }
 
   .viz-donut-wrap {
     width: 160px;
     height: 160px;
+    justify-self: center;
   }
 
   .viz-donut-legend {
     width: 100%;
-    max-width: 280px;
+    max-width: none;
+    justify-self: stretch;
   }
 
   .viz-flow-stages {
