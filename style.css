@@ -3066,6 +3066,27 @@ footer {
     display: none;
   }
 
+  /* Center viz card chrome on mobile */
+  .viz-head {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .viz-callout {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .viz-log-title {
+    text-align: center;
+  }
+
+  .viz-log {
+    align-items: stretch;
+  }
+
   .pricing-teaser {
     grid-template-columns: 1fr 1fr;
   }
