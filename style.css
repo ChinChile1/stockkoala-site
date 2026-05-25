@@ -3018,6 +3018,54 @@ footer {
     font-size: 24px;
   }
 
+  /* Viz cards — tighten + center contents on mobile */
+  .viz {
+    padding: 18px;
+  }
+
+  .viz-health-body {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    justify-items: center;
+    text-align: left;
+  }
+
+  .viz-donut-wrap {
+    width: 160px;
+    height: 160px;
+  }
+
+  .viz-donut-legend {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .viz-flow-stages {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .viz-flow-arrow {
+    width: 2px;
+    height: 28px;
+    justify-self: center;
+  }
+
+  .viz-flow-arrow::after {
+    right: -4px;
+    top: auto;
+    bottom: -1px;
+    left: -3px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid var(--muted-2);
+    border-bottom: none;
+  }
+
+  .viz-flow-dot {
+    display: none;
+  }
+
   .pricing-teaser {
     grid-template-columns: 1fr 1fr;
   }
