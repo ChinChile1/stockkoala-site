@@ -22,13 +22,24 @@
   <header>
     <div class="container">
       <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="SK-Koala.webp" alt="" class="logo-icon"><img src="SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
-      <nav>
+      <nav class="nav-desktop">
         <a href="/pricing/">Pricing</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="support.html">Support</a>
         <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
       </nav>
+      <a href="https://apps.shopify.com/stockkoala" class="header-cta header-cta-mobile">Install</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile" hidden>
+      <a href="/pricing/">Pricing</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="support.html">Support</a>
+      <a href="https://apps.shopify.com/stockkoala" class="nav-mobile-cta">Install on Shopify →</a>
     </div>
   </header>
 
@@ -37,7 +48,7 @@
     <section class="hero">
       <div class="container">
         <span class="eyebrow">For Shopify Merchants</span>
-        <h1>The inventory app<br>that <span class="accent">pays for itself.</span></h1>
+        <h1>The inventory app <br>that <span class="accent">pays for itself.</span></h1>
         <p class="subtitle">Forecasting, POs, receiving, and counts — built for Shopify merchants who want to sell more and waste less.</p>
         <div class="proof-chip">
           <span class="chip-icon" aria-hidden="true">
@@ -55,6 +66,36 @@
       <div class="hero-shot reveal">
         <div class="shot-frame" style="max-width: 1100px;">
           <img src="screenshots/hero.webp" alt="StockKoala dashboard showing inventory overview" width="2400" height="1500">
+        </div>
+      </div>
+
+      <!-- Mobile-only: revenue-impact graph in place of the hero screenshot.
+           Green = with StockKoala (rockets up and off the right edge),
+           dashed gray = without. -->
+      <div class="hero-graph reveal" aria-hidden="true">
+        <svg class="hero-graph-svg" viewBox="0 0 400 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="hgFill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#34a853" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#34a853" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="190" x2="400" y2="190" stroke="#e4e8e4" stroke-width="1"/>
+          <path class="hg-line-gray"
+            d="M 10,150 L 100,148 L 200,144 L 300,140 L 400,135"
+            fill="none" stroke="#bdbdbd" stroke-width="2.5" stroke-linecap="round"
+            stroke-dasharray="5 8"/>
+          <path class="hg-fill-green"
+            d="M 10,150 C 110,148 200,128 260,70 S 380,8 420,-10 L 420,200 L 10,200 Z"
+            fill="url(#hgFill)"/>
+          <path class="hg-line-green"
+            d="M 10,150 C 110,148 200,128 260,70 S 380,8 420,-10"
+            fill="none" stroke="#34a853" stroke-width="4"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="hg-labels">
+          <span class="hg-label hg-label-green">With StockKoala</span>
+          <span class="hg-label hg-label-gray">Without</span>
         </div>
       </div>
     </section>
@@ -1026,6 +1067,102 @@
       };
       update();
       window.addEventListener('scroll', update, { passive: true });
+    })();
+
+    // Mobile-only: wrap each step's shot-frame in a horizontal scroll container
+    // so the CARD slides across the viewport (page itself stays put thanks to
+    // body { overflow-x: clip }). Also drive the "Swipe →" hint pill.
+    (function () {
+      if (!window.matchMedia || !window.matchMedia('(max-width: 768px)').matches) return;
+
+      // Inject .step-scroll wrapper around each .shot-frame
+      document.querySelectorAll('.step-visual').forEach(function (sv) {
+        if (sv.querySelector('.step-scroll')) return; // idempotent
+        var frame = sv.querySelector('.shot-frame');
+        if (!frame) return;
+        var scroller = document.createElement('div');
+        scroller.className = 'step-scroll';
+        sv.insertBefore(scroller, frame);
+        scroller.appendChild(frame);
+      });
+
+      function isScrollable(el) {
+        return el && el.scrollWidth > el.clientWidth + 5;
+      }
+
+      function showHint(stepVisual) {
+        if (!stepVisual || stepVisual.dataset.hintDone === '1') return;
+        var scroll = stepVisual.querySelector('.step-scroll');
+        if (!isScrollable(scroll)) return;
+        stepVisual.classList.remove('show-hint');
+        void stepVisual.offsetWidth;
+        stepVisual.classList.add('show-hint');
+        try {
+          scroll.scrollTo({ left: 40, behavior: 'smooth' });
+          setTimeout(function () { scroll.scrollTo({ left: 0, behavior: 'smooth' }); }, 700);
+        } catch (e) {}
+        setTimeout(function () { stepVisual.classList.remove('show-hint'); }, 3400);
+      }
+
+      function markDone(stepVisual) {
+        stepVisual.dataset.hintDone = '1';
+        stepVisual.classList.remove('show-hint');
+      }
+
+      document.querySelectorAll('.step-visual').forEach(function (sv) {
+        var scroll = sv.querySelector('.step-scroll');
+        if (!scroll) return;
+        scroll.addEventListener('scroll', function () { markDone(sv); }, { passive: true, once: true });
+        scroll.addEventListener('touchstart', function () { markDone(sv); }, { passive: true, once: true });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var row = e.target.closest('.step-row');
+            if (row && row.classList.contains('is-active')) showHint(e.target);
+          });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.step-visual').forEach(function (sv) { io.observe(sv); });
+      }
+
+      document.querySelectorAll('.step-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setTimeout(function () {
+            var sv = document.querySelector('.step-row.is-active .step-visual');
+            if (sv) showHint(sv);
+          }, 80);
+        });
+      });
+    })();
+
+    // Mobile nav toggle
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('nav-mobile');
+      if (!btn || !menu) return;
+      function close() {
+        btn.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('is-open');
+        setTimeout(function () { menu.hidden = true; }, 220);
+      }
+      function open() {
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        menu.hidden = false;
+        requestAnimationFrame(function () { menu.classList.add('is-open'); });
+      }
+      btn.addEventListener('click', function () {
+        if (btn.classList.contains('is-open')) close(); else open();
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && btn.classList.contains('is-open')) close();
+      });
     })();
 
     // Feature visualizations — animate on scroll

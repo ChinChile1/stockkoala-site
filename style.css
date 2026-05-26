@@ -32,6 +32,7 @@ body {
   line-height: 1.6;
   background: #fff;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 .container {
@@ -126,6 +127,94 @@ nav a {
 
 nav a:hover {
   color: #34a853;
+}
+
+/* Mobile nav toggle + drawer (visible only on small screens) */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 8px;
+  margin: -8px;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.header-cta-mobile {
+  display: none;
+}
+
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding: 8px 20px 16px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.nav-mobile[hidden] {
+  display: none !important;
+}
+
+.nav-mobile.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-mobile a {
+  display: block;
+  padding: 14px 4px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-mobile a:last-child {
+  border-bottom: none;
+}
+
+.nav-mobile .nav-mobile-cta {
+  margin-top: 14px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  text-align: center;
+  font-weight: 600;
+  border: none;
 }
 
 /* Hero */
@@ -320,6 +409,11 @@ nav a:hover {
   max-width: 1100px;
   margin: 56px auto 0;
   padding: 0 24px;
+}
+
+/* Hidden on desktop — mobile-only revenue graph (see @media block below) */
+.hero-graph {
+  display: none;
 }
 
 .hero-shot .shot-frame {
@@ -1354,14 +1448,104 @@ img.mock-thumb-lg {
 
 @media (max-width: 700px) {
   .mock-modal {
-    padding: 16px;
+    padding: 18px 16px 16px;
+    border-radius: 14px;
   }
+
+  .mock-modal-head h4 {
+    font-size: 16px;
+  }
+
+  .mock-modal-sub {
+    font-size: 11px;
+  }
+
+  .mock-modal-table {
+    border: none;
+    margin-bottom: 12px;
+  }
+
   .mock-modal-thead {
     display: none;
   }
+
   .mock-modal-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    margin-bottom: 10px;
+  }
+
+  .mock-modal-row.is-expiring {
+    background: #f6efff;
+    border-color: #d8c7e8;
+  }
+
+  /* Hide the orphan committed/available numbers — without their column
+     headers they read as random digits */
+  .mock-modal-row > .mock-num {
+    display: none;
+  }
+
+  .mock-modal-row .mock-modal-input {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* Stepper + remove on a single row inside the card */
+  .mock-modal-row .mock-qty {
+    align-self: flex-start;
+  }
+
+  .mock-modal-row .mock-qty button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mock-modal-remove {
+    align-self: stretch;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  /* Footer — stack add-batch above the total + apply row */
+  .mock-modal-foot {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .mock-modal-add {
+    width: 100%;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .mock-modal-total {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mock-modal-apply {
+    background: var(--green);
+    color: #fff;
+    padding: 10px 22px;
+    flex-shrink: 0;
+  }
+}
+
+/* "How it works" step mocks are visual-only on mobile. Desktop visitors
+   can still play with the steppers, save buttons, and batches modal —
+   that "try it" moment is part of the desktop experience. On mobile,
+   accidental taps while scrolling were the bigger concern. */
+@media (max-width: 768px) {
+  .step-visual .shot-frame button {
+    pointer-events: none;
+    cursor: default;
   }
 }
 
@@ -2977,9 +3161,79 @@ footer {
     font-size: 17px;
   }
 
+  /* Hero dashboard image — hidden on phones; replaced below with a
+     punchy revenue-impact graph that reads at a glance. */
   .hero-shot {
-    margin-top: 40px;
-    padding: 0 16px;
+    display: none;
+  }
+
+  .hero-graph {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 220px;
+    margin-top: 28px;
+    overflow: hidden;
+  }
+
+  .hero-graph-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hg-line-gray {
+    opacity: 0;
+    transition: opacity 0.6s ease 0.3s;
+  }
+
+  .hg-line-green {
+    stroke-dasharray: 700;
+    stroke-dashoffset: 700;
+    transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.45s;
+  }
+
+  .hg-fill-green {
+    opacity: 0;
+    transition: opacity 0.6s ease 1.7s;
+  }
+
+  .hero-graph.in .hg-line-gray { opacity: 1; }
+  .hero-graph.in .hg-line-green { stroke-dashoffset: 0; }
+  .hero-graph.in .hg-fill-green { opacity: 1; }
+
+  .hg-labels {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  .hg-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(13, 16, 29, 0.04);
+    align-self: flex-start;
+    line-height: 1;
+  }
+
+  .hg-label-green {
+    color: var(--green);
+    border-color: var(--green-soft);
+  }
+
+  .hg-label-gray {
+    color: #888;
   }
 
   .section {
@@ -3028,13 +3282,22 @@ footer {
     display: flex;
     justify-content: center;
     width: 100%;
+    min-width: 0;
   }
 
   .viz {
     padding: 18px;
     width: 100%;
+    max-width: 100%;
     margin: 0;
     box-sizing: border-box;
+    min-width: 0;
+  }
+
+  /* Inside viz cards, force every descendant to respect its container width */
+  .viz * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .viz-health-body {
@@ -3096,11 +3359,6 @@ footer {
     margin-left: 12px;
   }
 
-  /* Nudge Reports & Insights card to visually balance with siblings */
-  .feature-visual .viz-health {
-    transform: translateX(-6px);
-  }
-
   .viz-callout {
     justify-content: center;
     text-align: center;
@@ -3116,6 +3374,15 @@ footer {
 
   .pricing-teaser {
     grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .teaser-card {
+    padding: 18px 16px;
+  }
+
+  .teaser-card .t-price {
+    font-size: 24px;
   }
 
   .contact-grid {
@@ -3130,22 +3397,37 @@ footer {
   }
 
   header {
-    padding: 12px 0;
+    padding: 10px 0;
   }
 
   header .container {
     flex-direction: row;
-    gap: 12px;
+    gap: 10px;
+    padding: 0 16px;
   }
 
   nav {
     display: none;
   }
 
-  .header-cta {
-    margin-left: 0;
-    padding: 6px 14px;
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .header-cta-mobile {
+    display: inline-block;
+    margin-left: auto;
+    padding: 8px 14px;
+    background: var(--green);
+    color: #fff !important;
+    border-radius: 8px;
     font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav-mobile:not([hidden]) {
+    display: flex;
   }
 
   .footer-content {
@@ -3164,11 +3446,273 @@ footer {
   .cta-row {
     flex-direction: column;
     align-items: stretch;
-    padding: 0 24px;
+    padding: 0;
+    gap: 10px;
   }
 
   .cta-row .btn {
     justify-content: center;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  /* Mock cards as borderless slides: the CARD itself moves across the viewport.
+     - .step-visual is the static anchor (for the swipe-hint pill).
+     - .step-scroll (injected by JS) is the scroll container, stretched
+       viewport-edge-to-edge with negative margins so the card can travel
+       past the container padding.
+     - .shot-frame keeps its natural width; the card stays whole and slides
+       as one unit instead of having a scrollbar embedded inside it. */
+  .step-visual {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .step-visual .step-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -18px;
+    padding: 4px 18px 12px;
+    scroll-padding-left: 18px;
+  }
+
+  .step-visual .step-scroll > .shot-frame {
+    min-width: 480px;
+    width: max-content;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-sizing: border-box;
+  }
+
+  /* Inner table rows now size to the card, not to a forced 460px,
+     since the card itself is the wide element that slides */
+  .step-visual .mock-dash-7col .mock-dash-head,
+  .step-visual .mock-dash-7col .mock-dash-row,
+  .step-visual .mock-po > .mock-po-pane .mock-po-card,
+  .step-visual .mock-po > .mock-po-pane .mock-po-deadline,
+  .step-visual .mock-po > .mock-po-head,
+  .step-visual .mock-check .mock-check-list-head,
+  .step-visual .mock-check .mock-check-row,
+  .step-visual .mock-check .mock-check-head,
+  .step-visual .mock-check .mock-check-search {
+    min-width: 0;
+  }
+
+  /* Bigger tap targets inside mocks on touch screens */
+  .mock-qty button {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+
+  .mock-qty b {
+    min-width: 20px;
+    font-size: 12px;
+  }
+
+  .mock-batches-btn,
+  .mock-save-btn,
+  .mock-order-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .mock-check-box {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* PO tabs scroll horizontally when too many */
+  .mock-po-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .mock-po-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Mini-feature "Coming soon" badge — avoid overlap with summary text */
+  .mini-feature > summary {
+    padding-right: 96px;
+  }
+
+  .mini-badge {
+    top: 12px;
+    right: 40px;
+  }
+
+  /* The green number circle inside step copy is redundant with the
+     numbered tab circles above, so hide it on mobile */
+  .step-copy .step-num {
+    display: none;
+  }
+
+  /* Step tabs — circles only on mobile (numbers replace labels) */
+  .step-tabs {
+    gap: 16px;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .step-tab {
+    padding: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    gap: 0;
+    font-size: 0;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-tab > span:not(.step-tab-num) {
+    display: none;
+  }
+
+  .step-tab-num {
+    width: auto;
+    height: auto;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .step-tab.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .step-tab.is-active .step-tab-num {
+    background: transparent;
+    color: #fff;
+  }
+
+  /* Swipe hint pill on the scrollable mock tables */
+  .step-visual::after {
+    content: "Swipe →";
+    position: absolute;
+    top: 14px;
+    right: 28px;
+    background: rgba(13, 16, 29, 0.82);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 5;
+  }
+
+  .step-visual.show-hint::after {
+    animation: stepSwipeHint 3.2s ease forwards;
+  }
+}
+
+@keyframes stepSwipeHint {
+  0%   { opacity: 0; transform: translateX(0); }
+  15%  { opacity: 1; }
+  30%  { transform: translateX(-10px); }
+  50%  { transform: translateX(0); }
+  70%  { transform: translateX(-10px); }
+  85%  { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+
+  /* Container tightens slightly on small screens for breathing room */
+  .container {
+    padding: 0 18px;
+  }
+
+  /* Modal: full-width on small screens */
+  .mock-modal-overlay {
+    padding: 12px;
+  }
+
+  .mock-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  /* Hero CTA spacing tighter on phones */
+  .hero {
+    padding: 48px 0 32px;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    line-height: 1.15;
+  }
+
+  .hero h1 br {
+    display: none;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .hero-meta {
+    font-size: 12px;
+  }
+
+  /* Proof chip — let it wrap on narrow screens */
+  .proof-chip {
+    display: inline-flex;
+    align-items: flex-start;
+    max-width: 100%;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    text-align: left;
+    line-height: 1.4;
+    margin-bottom: 22px;
+  }
+
+  .proof-chip .chip-icon {
+    margin-top: 2px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .section-head h2,
+  .cta-band h2 {
+    font-size: 26px;
+  }
+
+  .pricing-teaser {
+    grid-template-columns: 1fr;
+  }
+
+  .teaser-card.featured {
+    order: -1;
   }
 }
 

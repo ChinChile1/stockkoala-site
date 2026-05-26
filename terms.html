@@ -11,13 +11,24 @@
   <header>
     <div class="container">
       <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="SK-Koala.webp" alt="" class="logo-icon"><img src="SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
-      <nav>
+      <nav class="nav-desktop">
         <a href="/pricing/">Pricing</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
         <a href="support.html">Support</a>
         <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
       </nav>
+      <a href="https://apps.shopify.com/stockkoala" class="header-cta header-cta-mobile">Install</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile" hidden>
+      <a href="/pricing/">Pricing</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="support.html">Support</a>
+      <a href="https://apps.shopify.com/stockkoala" class="nav-mobile-cta">Install on Shopify →</a>
     </div>
   </header>
 
@@ -155,6 +166,33 @@
       };
       update();
       window.addEventListener('scroll', update, { passive: true });
+    })();
+
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('nav-mobile');
+      if (!btn || !menu) return;
+      function close() {
+        btn.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('is-open');
+        setTimeout(function () { menu.hidden = true; }, 220);
+      }
+      function open() {
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        menu.hidden = false;
+        requestAnimationFrame(function () { menu.classList.add('is-open'); });
+      }
+      btn.addEventListener('click', function () {
+        if (btn.classList.contains('is-open')) close(); else open();
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && btn.classList.contains('is-open')) close();
+      });
     })();
   </script>
 </body>
