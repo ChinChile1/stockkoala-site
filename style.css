@@ -430,6 +430,12 @@ nav a:hover {
   padding: 96px 0;
 }
 
+/* Tighter top padding for the section immediately after the hero,
+   so "The problem" hugs the hero a little closer */
+.hero + .section {
+  padding-top: 56px;
+}
+
 .section.tight {
   padding: 64px 0;
 }
@@ -3474,7 +3480,9 @@ footer {
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     margin: 0 -18px;
-    padding: 4px 18px 12px;
+    /* Extra vertical padding gives the card's softer mobile shadow room
+       to breathe without being chopped by overflow-y: hidden */
+    padding: 14px 18px 22px;
     scroll-padding-left: 18px;
   }
 
@@ -3484,6 +3492,10 @@ footer {
     overflow: hidden;
     border-radius: var(--radius);
     box-sizing: border-box;
+    /* Tighter, less-spread shadow on mobile — the heavy desktop shadow
+       was getting clipped by the scroll container and leaving a hard line */
+    box-shadow: 0 2px 6px rgba(13, 16, 29, 0.05),
+                0 6px 16px rgba(13, 16, 29, 0.06);
   }
 
   /* Inner table rows now size to the card, not to a forced 460px,
@@ -3555,15 +3567,15 @@ footer {
 
   /* Step tabs — circles only on mobile (numbers replace labels) */
   .step-tabs {
-    gap: 16px;
+    gap: 30px;
     margin: 0;
     justify-content: center;
   }
 
   .step-tab {
     padding: 0;
-    width: 48px;
-    height: 48px;
+    width: 58px;
+    height: 58px;
     border-radius: 50%;
     background: #fff;
     border: 1.5px solid var(--line);
@@ -3582,7 +3594,7 @@ footer {
     height: auto;
     background: transparent;
     color: var(--ink-2);
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 700;
   }
 
@@ -3595,6 +3607,24 @@ footer {
     background: transparent;
     color: #fff;
   }
+
+  /* Coax: pulse ring + chevron pointing at the next step's circle.
+     Disappears once the user taps any tab (.user-engaged set by JS). */
+  .step-tab {
+    position: relative;
+  }
+
+  .step-tab.is-active + .step-tab::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    pointer-events: none;
+    animation: nextTabPulse 1.8s ease-out infinite;
+  }
+
+  /* The coax naturally stops on step 3 (no next sibling = no pulse) */
 
   /* Swipe hint pill on the scrollable mock tables */
   .step-visual::after {
@@ -3630,6 +3660,54 @@ footer {
   100% { opacity: 0; }
 }
 
+@keyframes nextTabPulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Desktop Instagram-Stories-style auto-advance: a thin green bar fills
+   under the active tab over 5.5s, then the next step activates.
+   Hovering the area pauses the fill in place. Mobile uses circles
+   without progress bars (different coax pattern via pulse/chevron). */
+@media (min-width: 769px) {
+  .step-tabs {
+    padding-bottom: 10px;
+  }
+
+  .step-tab {
+    position: relative;
+  }
+
+  .step-tab::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -5px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .step-tab.is-active::after {
+    opacity: 1;
+    animation: stepFill 5.5s linear forwards;
+  }
+
+  .steps-tabbed:hover .step-tab.is-active::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes stepFill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
 @media (max-width: 768px) {
 
   /* Container tightens slightly on small screens for breathing room */
@@ -3650,7 +3728,17 @@ footer {
 
   /* Hero CTA spacing tighter on phones */
   .hero {
-    padding: 48px 0 32px;
+    padding: 48px 0 16px;
+  }
+
+  .hero + .section {
+    padding-top: 32px;
+  }
+
+  /* Proof chip is desktop-only — on phones it eats vertical space
+     better spent on CTAs and the revenue graph */
+  .proof-chip {
+    display: none;
   }
 
   .hero .eyebrow {
@@ -3674,22 +3762,6 @@ footer {
     font-size: 12px;
   }
 
-  /* Proof chip — let it wrap on narrow screens */
-  .proof-chip {
-    display: inline-flex;
-    align-items: flex-start;
-    max-width: 100%;
-    font-size: 13px;
-    padding: 10px 14px;
-    border-radius: 16px;
-    text-align: left;
-    line-height: 1.4;
-    margin-bottom: 22px;
-  }
-
-  .proof-chip .chip-icon {
-    margin-top: 2px;
-  }
 }
 
 /* Extra-small phones */

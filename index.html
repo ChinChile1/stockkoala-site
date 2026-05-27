@@ -508,156 +508,6 @@
 
         <div class="feature-row reveal">
           <div class="feature-copy">
-            <span class="feature-tag">Plan &amp; forecast</span>
-            <h3>Know what to order, and when.</h3>
-            <p>See every SKU in one place with sales velocity, seasonality, days of cover, and expiration risk. StockKoala tells you when you are about to run out, then lets you add items to a draft PO in one click.</p>
-            <ul>
-              <li>Reorder timing per product, based on days of cover</li>
-              <li>Seasonality and expiration risk included in planning</li>
-              <li>One page to decide what to buy next</li>
-              <li>One click sends items to a draft PO, ready to assign</li>
-            </ul>
-          </div>
-          <div class="feature-visual">
-            <div class="viz viz-cover" data-viz="cover" aria-label="Days of cover forecast chart">
-              <div class="viz-head">
-                <span class="viz-title">Days of cover · Tim's Cookies</span>
-                <span class="viz-cover-current">Current cover: <span data-count="38">0</span> days</span>
-              </div>
-              <svg class="viz-chart" viewBox="0 0 520 240" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="vizCoverFill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stop-color="#34a853" stop-opacity="0.18"/>
-                    <stop offset="100%" stop-color="#34a853" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <!-- Grid -->
-                <line x1="0" y1="60" x2="520" y2="60" stroke="#eef0ee" stroke-width="1"/>
-                <line x1="0" y1="120" x2="520" y2="120" stroke="#eef0ee" stroke-width="1"/>
-                <line x1="0" y1="180" x2="520" y2="180" stroke="#eef0ee" stroke-width="1"/>
-                <!-- Reorder threshold (14 days) -->
-                <line class="viz-cover-threshold" x1="0" y1="170" x2="520" y2="170" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" opacity="0"/>
-                <text class="viz-cover-threshold-label" x="510" y="163" text-anchor="end" fill="#8a5a06" font-size="10" font-weight="700" opacity="0">REORDER POINT · 14d</text>
-                <!-- Days of cover descending line -->
-                <path class="viz-line viz-line-cover" d="M 0,40 L 90,68 L 180,98 L 270,128 L 360,170 L 450,196 L 520,210"
-                  fill="none" stroke="#34a853" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/>
-                <path class="viz-area-cover" d="M 0,40 L 90,68 L 180,98 L 270,128 L 360,170 L 450,196 L 520,210 L 520,240 L 0,240 Z"
-                  fill="url(#vizCoverFill)" opacity="0"/>
-                <!-- Reorder marker -->
-                <circle class="viz-cover-pin" cx="360" cy="170" r="7" fill="#fff" stroke="#34a853" stroke-width="3" opacity="0"/>
-                <line class="viz-cover-pin-line" x1="360" y1="170" x2="360" y2="220" stroke="#34a853" stroke-width="1.5" stroke-dasharray="3 3" opacity="0"/>
-                <text class="viz-cover-pin-label" x="360" y="234" text-anchor="middle" fill="#34a853" font-size="11" font-weight="700" opacity="0">In 24 days · Order PO</text>
-              </svg>
-              <div class="viz-cover-axis">
-                <span>Today</span>
-                <span>Days from today →</span>
-              </div>
-              <div class="viz-callout">
-                <span class="viz-callout-num" data-count="24">0</span>
-                <span class="viz-callout-label">days until you need to reorder</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-row reverse reveal">
-          <div class="feature-copy">
-            <span class="feature-tag">Purchase orders</span>
-            <h3>Buy faster. Stay organized. Update Shopify from receipts.</h3>
-            <p>Keep purchasing organized without spreadsheets. Employees work from focused buying lists, receipts auto-link to products, and managers update Shopify cost and pricing inside the app.</p>
-            <ul>
-              <li>Employees work from focused buying lists, while you track the PO as a whole</li>
-              <li>Upload receipts and auto-link to the products that were purchased (manual override available)</li>
-              <li>Update Shopify cost and pricing in-app, with landed-cost and currency tools</li>
-              <li>Progress bars per product, plus overall PO progress</li>
-            </ul>
-          </div>
-          <div class="feature-visual">
-            <div class="viz viz-flow" data-viz="po-flow" aria-label="PO receipt to Shopify pricing flow">
-              <div class="viz-head">
-                <span class="viz-title">Receipt → Shopify cost and price</span>
-              </div>
-              <div class="viz-flow-stages">
-                <div class="viz-flow-card viz-flow-po">
-                  <span class="viz-flow-tag">PO-2026-0001</span>
-                  <strong>Assigned to Amy</strong>
-                </div>
-                <div class="viz-flow-arrow" aria-hidden="true">
-                  <span class="viz-flow-dot"></span>
-                </div>
-                <div class="viz-flow-card viz-flow-receipt">
-                  <span class="viz-flow-tag">Receipt</span>
-                  <strong>Auto-linked</strong>
-                </div>
-              </div>
-              <div class="viz-flow-prices">
-                <div class="viz-flow-price-row" style="--i:1">
-                  <span class="viz-flow-prod">Cookies</span>
-                  <span class="viz-flow-old">$12.00</span>
-                  <span class="viz-flow-tiny-arrow">→</span>
-                  <span class="viz-flow-new">$13.50</span>
-                </div>
-                <div class="viz-flow-price-row" style="--i:2">
-                  <span class="viz-flow-prod">Chocolate Bars</span>
-                  <span class="viz-flow-old">$4.99</span>
-                  <span class="viz-flow-tiny-arrow">→</span>
-                  <span class="viz-flow-new">$5.49</span>
-                </div>
-                <div class="viz-flow-price-row" style="--i:3">
-                  <span class="viz-flow-prod">T-shirt · Black</span>
-                  <span class="viz-flow-old">$24.00</span>
-                  <span class="viz-flow-tiny-arrow">→</span>
-                  <span class="viz-flow-new">$26.00</span>
-                </div>
-              </div>
-              <div class="viz-callout">
-                <span class="viz-callout-num" data-count="3">0</span>
-                <span class="viz-callout-label">prices synced to Shopify</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-row reveal">
-          <div class="feature-copy">
-            <span class="feature-tag">Receiving</span>
-            <h3>Know what to expect, confirm what arrived.</h3>
-            <p>Receiving mode shows what you purchased (what to expect) next to what you received. Fix variances while you unpack, then sync the final count to Shopify automatically.</p>
-            <ul>
-              <li>Purchased vs received, per product</li>
-              <li>Variances are obvious while unpacking</li>
-              <li>Partial shipments tracked across multiple receives</li>
-              <li>PO auto-completes when everything is received</li>
-            </ul>
-          </div>
-          <div class="feature-visual">
-            <div class="viz viz-match" data-viz="match" aria-label="Three-way match reconciliation">
-              <div class="viz-head">
-                <span class="viz-title">Purchased vs received</span>
-              </div>
-              <div class="viz-match-cols">
-                <div class="viz-match-col">
-                  <span class="viz-match-label">Purchased</span>
-                  <span class="viz-match-num" data-count="48">0</span>
-                </div>
-                <div class="viz-match-col viz-match-col-live">
-                  <span class="viz-match-label">Received</span>
-                  <span class="viz-match-num" data-count="48">0</span>
-                </div>
-              </div>
-              <div class="viz-match-bar">
-                <div class="viz-match-bar-fill"></div>
-              </div>
-              <div class="viz-match-status">
-                <span class="viz-match-check" aria-hidden="true">✓</span>
-                <span>PO auto-completed · synced to Shopify</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature-row reverse reveal">
-          <div class="feature-copy">
             <span class="feature-tag">Checks &amp; counts</span>
             <h3>Keep counts accurate, so you stop overselling.</h3>
             <p>See low stock and expiring items, then run fast bin checks to keep Shopify accurate. Verified items stay checked until inventory changes.</p>
@@ -735,7 +585,7 @@
           </div>
         </div>
 
-        <div class="feature-row reveal">
+        <div class="feature-row reverse reveal">
           <div class="feature-copy">
             <span class="feature-tag">Reports &amp; insights</span>
             <h3>Understand your inventory, stop losing money.</h3>
@@ -844,46 +694,6 @@
               <span class="mini-label">Packaging supplies tracking</span>
             </summary>
             <div class="mini-body">Track packing supplies (boxes, mailers, void fill) with scheduled checks, set reorder points and quantities per item, and generate simple order-list PDFs per supplier when it's time to restock.</div>
-          </details>
-
-          <details class="mini-feature">
-            <summary>
-              <span class="mini-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
-              </span>
-              <span class="mini-label">Scheduled check routines</span>
-            </summary>
-            <div class="mini-body">Set recurring check schedules by bin location or section — daily for the busy aisles, weekly for the steady ones, monthly for the long tail. Tasks land in your team's queue automatically, with reminders.</div>
-          </details>
-
-          <details class="mini-feature">
-            <summary>
-              <span class="mini-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l-3-3"/><path d="M17 17H7l3 3"/><circle cx="12" cy="12" r="9"/></svg>
-              </span>
-              <span class="mini-label">Multi-currency support</span>
-            </summary>
-            <div class="mini-body">Buying from overseas suppliers or selling in multiple regions? Convert costs and sell prices across currencies with up-to-date exchange rates. No more spreadsheets, no more rounding errors.</div>
-          </details>
-
-          <details class="mini-feature">
-            <summary>
-              <span class="mini-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="8 13 10 15 16 11"/></svg>
-              </span>
-              <span class="mini-label">CSV &amp; PDF exports</span>
-            </summary>
-            <div class="mini-body">Export inventory, purchase orders, receipts, and reports as CSV for Excel or Google Sheets, or as polished PDFs for your accountant, suppliers, or your own records.</div>
-          </details>
-
-          <details class="mini-feature">
-            <summary>
-              <span class="mini-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="17" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
-              </span>
-              <span class="mini-label">Quick navigation toggles</span>
-            </summary>
-            <div class="mini-body">Flip one switch to change every product link in the app — navigate within StockKoala when you're working, or jump straight to Shopify when you need to. Match the app to your workflow, not the other way around.</div>
           </details>
 
           <details class="mini-feature">
@@ -1221,8 +1031,6 @@
       var tabs = document.querySelectorAll('.step-tab');
       var panels = document.querySelectorAll('.step-panels .step-row');
       if (!tabs.length || !panels.length) return;
-      var auto = null;
-      var userInteracted = false;
       function activate(step) {
         tabs.forEach(function (t) {
           var on = t.getAttribute('data-step') === step;
@@ -1235,18 +1043,68 @@
       }
       tabs.forEach(function (t) {
         t.addEventListener('click', function () {
-          userInteracted = true;
-          if (auto) { clearInterval(auto); auto = null; }
           activate(t.getAttribute('data-step'));
         });
       });
-      auto = setInterval(function () {
-        if (userInteracted) return;
-        var current = document.querySelector('.step-tab.is-active');
-        var next = current && current.nextElementSibling;
-        if (!next || !next.classList.contains('step-tab')) next = tabs[0];
-        activate(next.getAttribute('data-step'));
-      }, 6000);
+
+      // Desktop: Instagram-Stories-style auto-advance.
+      // CSS animates the green fill bar under the active tab (5.5s); JS
+      // mirrors that timing to actually advance to the next step. Hover
+      // pauses both — the bar (via CSS animation-play-state) and the JS
+      // timer (via mouseenter/mouseleave) — and they resume in sync.
+      var isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+      if (!isMobile) {
+        var DURATION = 5500;
+        var stepsArea = document.querySelector('.steps-tabbed');
+        var hoverPaused = false;
+        var advanceTimer = null;
+        var advanceRemaining = DURATION;
+        var advanceStartedAt = 0;
+
+        function startAdvance(ms) {
+          clearTimeout(advanceTimer);
+          advanceStartedAt = Date.now();
+          advanceRemaining = ms;
+          advanceTimer = setTimeout(doAdvance, ms);
+        }
+
+        function doAdvance() {
+          if (hoverPaused) return;
+          var current = document.querySelector('.step-tab.is-active');
+          var next = current && current.nextElementSibling;
+          if (!next || !next.classList.contains('step-tab')) next = tabs[0];
+          activate(next.getAttribute('data-step'));
+          startAdvance(DURATION);
+        }
+
+        // Restart timer whenever a tab is clicked (after the click handler
+        // above has already called activate)
+        tabs.forEach(function (t) {
+          t.addEventListener('click', function () {
+            if (hoverPaused) {
+              advanceRemaining = DURATION;
+              clearTimeout(advanceTimer);
+            } else {
+              startAdvance(DURATION);
+            }
+          });
+        });
+
+        if (stepsArea) {
+          stepsArea.addEventListener('mouseenter', function () {
+            hoverPaused = true;
+            clearTimeout(advanceTimer);
+            var elapsed = Date.now() - advanceStartedAt;
+            advanceRemaining = Math.max(500, advanceRemaining - elapsed);
+          });
+          stepsArea.addEventListener('mouseleave', function () {
+            hoverPaused = false;
+            startAdvance(advanceRemaining);
+          });
+        }
+
+        startAdvance(DURATION);
+      }
     })();
 
     // Mock dashboard interactivity
