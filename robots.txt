@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /pricing.html
+
+Sitemap: https://stockkoala.com/sitemap.xml
