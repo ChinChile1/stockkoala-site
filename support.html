@@ -12,10 +12,11 @@
     <div class="container">
       <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="SK-Koala.webp" alt="" class="logo-icon"><img src="SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
       <nav class="nav-desktop">
-        <a href="/pricing/">Pricing</a>
+        <a href="/">Home</a>
         <a href="/about/">About</a>
+        <a href="/pricing/">Pricing</a>
         <a href="/contact/">Contact</a>
-        <a href="support.html">Support</a>
+        <a href="support.html" aria-current="page">Support</a>
         <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
       </nav>
       <a href="https://apps.shopify.com/stockkoala" class="header-cta header-cta-mobile">Install</a>
@@ -24,16 +25,17 @@
       </button>
     </div>
     <div class="nav-mobile" id="nav-mobile" hidden>
-      <a href="/pricing/">Pricing</a>
+      <a href="/">Home</a>
       <a href="/about/">About</a>
+      <a href="/pricing/">Pricing</a>
       <a href="/contact/">Contact</a>
-      <a href="support.html">Support</a>
+      <a href="support.html" aria-current="page">Support</a>
       <a href="https://apps.shopify.com/stockkoala" class="nav-mobile-cta">Install on Shopify →</a>
     </div>
   </header>
 
   <main class="policy">
-    <div class="container">
+    <div class="container reveal">
       <h1>Support</h1>
       <p class="updated">Last Updated: March 21, 2026</p>
 
@@ -150,6 +152,23 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && btn.classList.contains('is-open')) close();
       });
+    })();
+
+    // Reveal on scroll
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
     })();
   </script>
 </body>

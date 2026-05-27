@@ -12,8 +12,9 @@
     <div class="container">
       <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="/SK-Koala.webp" alt="" class="logo-icon"><img src="/SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
       <nav class="nav-desktop">
-        <a href="/pricing/">Pricing</a>
+        <a href="/">Home</a>
         <a href="/about/">About</a>
+        <a href="/pricing/" aria-current="page">Pricing</a>
         <a href="/contact/">Contact</a>
         <a href="/support.html">Support</a>
         <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
@@ -24,8 +25,9 @@
       </button>
     </div>
     <div class="nav-mobile" id="nav-mobile" hidden>
-      <a href="/pricing/">Pricing</a>
+      <a href="/">Home</a>
       <a href="/about/">About</a>
+      <a href="/pricing/" aria-current="page">Pricing</a>
       <a href="/contact/">Contact</a>
       <a href="/support.html">Support</a>
       <a href="https://apps.shopify.com/stockkoala" class="nav-mobile-cta">Install on Shopify →</a>
@@ -34,7 +36,7 @@
 
   <main>
     <section class="pricing-hero">
-      <div class="container">
+      <div class="container reveal">
         <h1>Simple, transparent pricing</h1>
         <p class="subtitle">Start free. Upgrade when you're ready for more.</p>
       </div>
@@ -44,7 +46,7 @@
       <div class="container pricing-container">
         <div class="pricing-grid">
 
-          <div class="plan">
+          <div class="plan reveal" style="--i:0">
             <div class="plan-head">
               <div class="plan-name">Starter</div>
               <div class="plan-price"><span class="amount">Free</span></div>
@@ -105,7 +107,7 @@
             <a href="https://apps.shopify.com/stockkoala" class="btn plan-cta">Get Started</a>
           </div>
 
-          <div class="plan">
+          <div class="plan reveal" style="--i:1">
             <div class="plan-head">
               <div class="plan-name">Growth</div>
               <div class="plan-price"><span class="amount">$39.99</span><span class="per">/ month</span></div>
@@ -167,7 +169,7 @@
             <a href="https://apps.shopify.com/stockkoala" class="btn plan-cta">Start Free Trial</a>
           </div>
 
-          <div class="plan">
+          <div class="plan reveal" style="--i:2">
             <div class="plan-head">
               <div class="plan-name">Pro</div>
               <div class="plan-price"><span class="amount">$69.99</span><span class="per">/ month</span></div>
@@ -230,7 +232,7 @@
             <a href="https://apps.shopify.com/stockkoala" class="btn plan-cta">Start Free Trial</a>
           </div>
 
-          <div class="plan featured">
+          <div class="plan featured reveal" style="--i:3">
             <div class="plan-head">
               <div class="plan-name">Business</div>
               <div class="plan-price"><span class="amount">$119.99</span><span class="per">/ month</span></div>
@@ -306,12 +308,12 @@
 
     <section class="section alt">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-eyebrow">Pricing FAQ</span>
           <h2>Common questions about plans &amp; billing.</h2>
         </div>
 
-        <div class="faq">
+        <div class="faq reveal">
           <details>
             <summary>How does the free trial work?</summary>
             <div class="faq-body">Every paid plan (Growth, Pro, Business) starts with 14 days free. You won't be charged until day 15. Cancel anytime from your Shopify admin and you won't be billed.</div>
@@ -326,7 +328,7 @@
           </details>
           <details>
             <summary>Is there a discount for annual billing?</summary>
-            <div class="faq-body">Not today — Shopify's App Store handles billing monthly. If that changes, we'll update this page.</div>
+            <div class="faq-body">Yes — every paid plan offers an annual option that saves 20%. You'll see both monthly and annual choices in the Shopify App Store when you install or upgrade.</div>
           </details>
           <details>
             <summary>What counts as an "employee" on the Starter plan?</summary>
@@ -426,6 +428,23 @@
           syncing = false;
         });
       });
+    })();
+
+    // Reveal on scroll
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
     })();
   </script>
 </body>

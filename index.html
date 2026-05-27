@@ -23,8 +23,9 @@
     <div class="container">
       <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="SK-Koala.webp" alt="" class="logo-icon"><img src="SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
       <nav class="nav-desktop">
-        <a href="/pricing/">Pricing</a>
+        <a href="/" aria-current="page">Home</a>
         <a href="/about/">About</a>
+        <a href="/pricing/">Pricing</a>
         <a href="/contact/">Contact</a>
         <a href="support.html">Support</a>
         <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
@@ -35,8 +36,9 @@
       </button>
     </div>
     <div class="nav-mobile" id="nav-mobile" hidden>
-      <a href="/pricing/">Pricing</a>
+      <a href="/" aria-current="page">Home</a>
       <a href="/about/">About</a>
+      <a href="/pricing/">Pricing</a>
       <a href="/contact/">Contact</a>
       <a href="support.html">Support</a>
       <a href="https://apps.shopify.com/stockkoala" class="nav-mobile-cta">Install on Shopify →</a>
@@ -508,6 +510,64 @@
 
         <div class="feature-row reveal">
           <div class="feature-copy">
+            <span class="feature-tag">Purchase orders</span>
+            <h3>Buy faster. Stay organized. Update Shopify from receipts.</h3>
+            <p>Keep purchasing organized without spreadsheets. Employees work from focused buying lists, receipts auto-link to products, and managers update Shopify cost and pricing inside the app.</p>
+            <ul>
+              <li>Employees work from focused buying lists, while you track the PO as a whole</li>
+              <li>Upload receipts and auto-link to the products that were purchased (manual override available)</li>
+              <li>Update Shopify cost and pricing in-app, with landed-cost and currency tools</li>
+              <li>Progress bars per product, plus overall PO progress</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="viz viz-flow" data-viz="po-flow" aria-label="PO receipt to Shopify pricing flow">
+              <div class="viz-head">
+                <span class="viz-title">Receipt → Shopify cost and price</span>
+              </div>
+              <div class="viz-flow-stages">
+                <div class="viz-flow-card viz-flow-po">
+                  <span class="viz-flow-tag">PO-2026-0001</span>
+                  <strong>Assigned to Amy</strong>
+                </div>
+                <div class="viz-flow-arrow" aria-hidden="true">
+                  <span class="viz-flow-dot"></span>
+                </div>
+                <div class="viz-flow-card viz-flow-receipt">
+                  <span class="viz-flow-tag">Receipt</span>
+                  <strong>Auto-linked</strong>
+                </div>
+              </div>
+              <div class="viz-flow-prices">
+                <div class="viz-flow-price-row" style="--i:1">
+                  <span class="viz-flow-prod">Cookies</span>
+                  <span class="viz-flow-old">$12.00</span>
+                  <span class="viz-flow-tiny-arrow">→</span>
+                  <span class="viz-flow-new">$13.50</span>
+                </div>
+                <div class="viz-flow-price-row" style="--i:2">
+                  <span class="viz-flow-prod">Chocolate Bars</span>
+                  <span class="viz-flow-old">$4.99</span>
+                  <span class="viz-flow-tiny-arrow">→</span>
+                  <span class="viz-flow-new">$5.49</span>
+                </div>
+                <div class="viz-flow-price-row" style="--i:3">
+                  <span class="viz-flow-prod">T-shirt · Black</span>
+                  <span class="viz-flow-old">$24.00</span>
+                  <span class="viz-flow-tiny-arrow">→</span>
+                  <span class="viz-flow-new">$26.00</span>
+                </div>
+              </div>
+              <div class="viz-callout">
+                <span class="viz-callout-num" data-count="3">0</span>
+                <span class="viz-callout-label">prices synced to Shopify</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+          <div class="feature-copy">
             <span class="feature-tag">Checks &amp; counts</span>
             <h3>Keep counts accurate, so you stop overselling.</h3>
             <p>See low stock and expiring items, then run fast bin checks to keep Shopify accurate. Verified items stay checked until inventory changes.</p>
@@ -585,7 +645,7 @@
           </div>
         </div>
 
-        <div class="feature-row reverse reveal">
+        <div class="feature-row reveal">
           <div class="feature-copy">
             <span class="feature-tag">Reports &amp; insights</span>
             <h3>Understand your inventory, stop losing money.</h3>
