@@ -37,7 +37,7 @@
   <main class="policy">
     <div class="container reveal">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last Updated: March 21, 2026</p>
+      <p class="updated">Last Updated: December 29, 2026</p>
 
       <h2>Introduction</h2>
       <p>This Privacy Policy describes how StockKoala ("the App", "we", "us", or "our") collects, uses, and shares information when you install and use our application through the Shopify platform.</p>
@@ -102,15 +102,16 @@
       <p>When you uninstall the App from your Shopify store, all Shopify session and authentication data is immediately deleted. To request deletion of all remaining data (audit logs, employee records, purchase orders, etc.), please contact us using the information below.</p>
 
       <h2>Data Sharing and Third Parties</h2>
-      <p>We do <strong>not</strong> sell, rent, or share your data with any third parties. The App communicates exclusively with:</p>
+      <p>We do <strong>not</strong> sell or rent your data, and we share it only as listed here. The App communicates exclusively with:</p>
       <ul>
         <li><strong>Shopify:</strong> Via the authenticated Admin GraphQL API to read and write store data on your behalf</li>
         <li><strong>Render.com:</strong> Our hosting and database provider, which processes data according to their own privacy and security policies</li>
+        <li><strong>An AI assistant you connect (optional):</strong> If you choose to connect an AI assistant such as Claude, ChatGPT or Grok under Settings, AI Access, the App answers that assistant's requests with the store data it asks for (for example products, stock, purchase orders and costs) and saves the changes it makes on your behalf. That data is sent to the provider of the assistant you chose (Anthropic, OpenAI or xAI) and is handled under that provider's terms and privacy policy. Nothing is sent unless you connect an assistant, and you can turn a connection off at any time in Settings, AI Access.</li>
       </ul>
       <p>We do not use any third-party analytics, advertising, or tracking services within the App.</p>
 
       <h2>Cookies and Local Storage</h2>
-      <p>The App does not set cookies directly. Shopify's App Bridge framework manages authentication cookies for admin session handling.</p>
+      <p>Shopify's App Bridge framework manages authentication cookies for admin session handling. The App itself sets one cookie, and only when you connect an AI assistant: it carries a one-time sign-in code from Settings to the sign-in page, is readable only by that page, and expires after 15 minutes.</p>
       <p>The App uses browser <strong>localStorage</strong> to persist the currently logged-in employee session (employee name and login timestamp) for convenience across page reloads. This data is cleared on employee logout or after a configurable inactivity timeout (default: 15 minutes).</p>
 
       <h2>Security</h2>
