@@ -2411,9 +2411,10 @@ img.mock-thumb-lg {
 /* Pricing teaser */
 .pricing-teaser {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  margin-bottom: 36px;
+  max-width: 620px;
+  margin: 0 auto 36px;
 }
 
 .teaser-card {
@@ -2947,14 +2948,27 @@ img.mock-thumb-lg {
 }
 
 .pricing-container {
-  max-width: 1280px;
+  max-width: 860px;
 }
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
   align-items: stretch;
+}
+
+/* What the plan includes, under both prices */
+.plan.plan-all {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 32px;
+}
+
+.plan.plan-all .plan-head {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
 }
 
 .plan {
@@ -3109,6 +3123,7 @@ details.plan-group[open] > summary::after {
 
 .plan-cta {
   margin-top: auto;
+  justify-content: center;
   text-align: center;
   padding: 12px 20px;
   font-size: 15px;
@@ -3453,7 +3468,8 @@ footer {
     font-size: 28px;
   }
 
-  .pricing-grid {
+  .pricing-grid,
+  .plan.plan-all {
     grid-template-columns: 1fr;
   }
 
