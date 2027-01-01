@@ -37,7 +37,7 @@
   <main class="policy">
     <div class="container reveal">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last Updated: March 21, 2026</p>
+      <p class="updated">Last Updated: December 31, 2026</p>
 
       <h2>Introduction</h2>
       <p>This Privacy Policy describes how StockKoala ("the App", "we", "us", or "our") collects, uses, and shares information when you install and use our application through the Shopify platform.</p>
@@ -102,9 +102,13 @@
       <p>When you uninstall the App from your Shopify store, all Shopify session and authentication data is immediately deleted. To request deletion of all remaining data (audit logs, employee records, purchase orders, etc.), please contact us using the information below.</p>
 
       <h2>Data Sharing and Third Parties</h2>
-      <p>We do <strong>not</strong> sell, rent, or share your data with any third parties. The App communicates exclusively with:</p>
+      <p>We do <strong>not</strong> sell or rent your data, and we share it only as listed here. The App communicates exclusively with:</p>
       <ul>
         <li><strong>Shopify:</strong> Via the authenticated Admin GraphQL API to read and write store data on your behalf</li>
+        <li><strong>Anthropic (Claude AI):</strong> Used by two features. When someone chooses to find the products that expire, the App sends your product names and tags, and Claude suggests which ones likely have an expiration date. When Reports is opened, the App sends product names, supplier names, and sales, stock, and cost figures for the products it highlights, and Claude writes a short summary. No customer or employee information is included. Anthropic handles this data under its own terms and privacy policy.</li>
+        <li><strong>Shippo:</strong> When live tracking is used, the App sends the tracking number and carrier of your incoming shipments to get delivery updates</li>
+        <li><strong>PrintNode (optional):</strong> If you connect your own PrintNode account, the App sends it the labels and documents you print</li>
+        <li><strong>ExchangeRate-API:</strong> Some pages with cost calculators load current exchange rates from this service. No store data is sent.</li>
         <li><strong>Render.com:</strong> Our hosting and database provider, which processes data according to their own privacy and security policies</li>
       </ul>
       <p>We do not use any third-party analytics, advertising, or tracking services within the App.</p>
@@ -143,7 +147,7 @@
           <tr><td>read_products</td><td>Fetch product and variant information for inventory tracking</td></tr>
           <tr><td>write_products</td><td>Write expiration date metafields to product variants</td></tr>
           <tr><td>read_inventory</td><td>Read inventory levels at store locations</td></tr>
-          <tr><td>write_inventory</td><td>Reserved for future inventory adjustment features</td></tr>
+          <tr><td>write_inventory</td><td>Save stock counts, received stock, and corrections in Shopify</td></tr>
           <tr><td>read_locations</td><td>Identify store locations for inventory tracking</td></tr>
           <tr><td>read_orders</td><td>Process order fulfillment events for batch allocation</td></tr>
         </tbody>
