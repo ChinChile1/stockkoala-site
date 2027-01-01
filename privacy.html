@@ -56,7 +56,11 @@
 
       <h3>Information You Provide</h3>
       <ul>
-        <li><strong>Employee names and badge IDs:</strong> When you create employee profiles within the App for inventory check-in and access control purposes</li>
+        <li><strong>Employee profiles:</strong> The names and badge IDs you enter for inventory check-in and access control, and, if you add them, an email address and a profile photo</li>
+        <li><strong>Time clock entries:</strong> When you turn on time tracking for an employee, the times they clock in and out</li>
+        <li><strong>Team messages, notes, and tasks:</strong> The messages your team sends in the App's chat, and the notes and tasks you create</li>
+        <li><strong>Uploaded files:</strong> Receipts, supplier documents, photos, and label files you attach to purchase orders and products</li>
+        <li><strong>Devices and networks:</strong> When you enroll a phone or tablet for your team, the name you give the device and when it was last used. If you limit the App to your own network, the public IP addresses you allow</li>
         <li><strong>Inventory audit actions:</strong> When employees perform inventory checks, we log the employee name, action type, quantities, and timestamp</li>
         <li><strong>Purchase order details:</strong> Supplier names, contact information, product quantities, and pricing that you enter when creating purchase orders</li>
         <li><strong>Configuration settings:</strong> Thresholds, preferences, and operational settings you configure within the App</li>
@@ -114,7 +118,8 @@
       <p>We do not use any third-party analytics, advertising, or tracking services within the App.</p>
 
       <h2>Cookies and Local Storage</h2>
-      <p>The App does not set cookies directly. Shopify's App Bridge framework manages authentication cookies for admin session handling.</p>
+      <p>Inside Shopify admin, the App does not set cookies directly. Shopify's App Bridge framework manages authentication cookies for admin session handling.</p>
+      <p>A phone or tablet you enroll for your team keeps one cookie that identifies the device, so your team does not have to enroll it again. Removing the device in Settings ends its access.</p>
       <p>The App uses browser <strong>localStorage</strong> to persist the currently logged-in employee session (employee name and login timestamp) for convenience across page reloads. This data is cleared on employee logout or after a configurable inactivity timeout (default: 15 minutes).</p>
 
       <h2>Security</h2>
@@ -150,6 +155,11 @@
           <tr><td>write_inventory</td><td>Save stock counts, received stock, and corrections in Shopify</td></tr>
           <tr><td>read_locations</td><td>Identify store locations for inventory tracking</td></tr>
           <tr><td>read_orders</td><td>Process order fulfillment events for batch allocation</td></tr>
+          <tr><td>read_all_orders</td><td>Read orders older than 60 days for sales history and forecasting</td></tr>
+          <tr><td>read_fulfillments</td><td>Detect a cancelled shipment, such as a voided label, so batch records stay accurate</td></tr>
+          <tr><td>read_merchant_managed_fulfillment_orders</td><td>Detect orders assigned to a location other than your main one</td></tr>
+          <tr><td>write_files</td><td>Save files you add in the App, such as label files, product photos, and videos of damaged goods, in your Shopify Files</td></tr>
+          <tr><td>write_discounts (optional)</td><td>Requested only if you turn on a discount feature, to create the discount it uses</td></tr>
         </tbody>
       </table>
 
