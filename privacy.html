@@ -114,12 +114,14 @@
         <li><strong>PrintNode (optional):</strong> If you connect your own PrintNode account, the App sends it the labels and documents you print</li>
         <li><strong>ExchangeRate-API:</strong> Some pages with cost calculators load current exchange rates from this service. No store data is sent.</li>
         <li><strong>Render.com:</strong> Our hosting and database provider, which processes data according to their own privacy and security policies</li>
+        <li><strong>An AI assistant you connect (optional):</strong> If you choose to connect an AI assistant such as Claude, ChatGPT or Grok under Settings, AI Access, the App answers that assistant's requests with the store data it asks for (for example products, stock, purchase orders and costs) and saves the changes it makes on your behalf. That data is sent to the provider of the assistant you chose (Anthropic, OpenAI or xAI) and is handled under that provider's terms and privacy policy. Nothing is sent unless you connect an assistant, and you can turn a connection off at any time in Settings, AI Access.</li>
       </ul>
       <p>We do not use any third-party analytics, advertising, or tracking services within the App.</p>
 
       <h2>Cookies and Local Storage</h2>
       <p>Inside Shopify admin, the App does not set cookies directly. Shopify's App Bridge framework manages authentication cookies for admin session handling.</p>
       <p>A phone or tablet you enroll for your team keeps one cookie that identifies the device, so your team does not have to enroll it again. Removing the device in Settings ends its access.</p>
+      <p>When you connect an AI assistant, the sign-in page keeps one cookie that carries a one-time sign-in code from Settings. It is readable only by that page and expires after 15 minutes.</p>
       <p>The App uses browser <strong>localStorage</strong> to persist the currently logged-in employee session (employee name and login timestamp) for convenience across page reloads. This data is cleared on employee logout or after a configurable inactivity timeout (default: 15 minutes).</p>
 
       <h2>Security</h2>

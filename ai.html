@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect Your AI — StockKoala</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/webp" href="SK-Koala.webp">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo"><a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px"><img src="SK-Koala.webp" alt="" class="logo-icon"><img src="SK-TextLogo.webp" alt="StockKoala" class="logo-text"></a></div>
+      <nav class="nav-desktop">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/contact/">Contact</a>
+        <a href="support.html">Support</a>
+        <a href="https://apps.shopify.com/stockkoala" class="header-cta">Install</a>
+      </nav>
+      <a href="https://apps.shopify.com/stockkoala" class="header-cta header-cta-mobile">Install</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile" hidden>
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/contact/">Contact</a>
+      <a href="support.html">Support</a>
+      <a href="https://apps.shopify.com/stockkoala" class="nav-mobile-cta">Install on Shopify →</a>
+    </div>
+  </header>
+
+  <main class="policy">
+    <div class="container reveal">
+      <h1>Connect Your AI</h1>
+      <p class="updated">Last Updated: December 29, 2026</p>
+
+      <p>StockKoala can work with your own AI assistant. Once connected, you can ask it about your stock and have it do the work in StockKoala for you, under your name.</p>
+
+      <h2>What You Need</h2>
+      <ul>
+        <li>A Shopify store with StockKoala installed</li>
+        <li>An Admin login to StockKoala</li>
+        <li>Claude, ChatGPT or Grok</li>
+      </ul>
+
+      <h2>Connect</h2>
+      <ol>
+        <li>In StockKoala, open <strong>Settings</strong>, then <strong>AI Access</strong>.</li>
+        <li>Choose what the AI can do and who it works as, then press <strong>Connect</strong> and <strong>Continue</strong>.</li>
+        <li>In your AI, add StockKoala as a connector.</li>
+        <li>A StockKoala page asks <strong>Allow</strong>. Press it.</li>
+      </ol>
+      <p>If your AI is on a different device, the page asks for the code shown in StockKoala.</p>
+
+      <h2>What the AI Can Do</h2>
+      <table>
+        <thead>
+          <tr><th>Choice</th><th>What it covers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Purchases</td><td>One person's own buying. No costs. It cannot send a shipment.</td></tr>
+          <tr><td>Everything, Read Only</td><td>The whole store, costs included. It changes nothing.</td></tr>
+          <tr><td>Everything</td><td>The whole store, with saves: orders, receiving, counts, bins, settings.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Things to Ask</h2>
+      <ul>
+        <li>What will run out in the next two weeks?</li>
+        <li>What expires this month?</li>
+        <li>Build a purchase order for my main supplier.</li>
+        <li>What arrived on the last shipment, and was anything short?</li>
+        <li>Move 12 units of this product to bin B-04.</li>
+      </ul>
+
+      <h2>Staying in Control</h2>
+      <ul>
+        <li>Every change is saved under the person's name and logged.</li>
+        <li>Sending an order, completing an order and deleting ask for your yes first.</li>
+        <li>The AI reaches one store only: the one you connected.</li>
+        <li><strong>Turn Off</strong> in Settings, AI Access ends a connection at once.</li>
+      </ul>
+
+      <h2>Privacy</h2>
+      <p>When you connect an AI, StockKoala sends it the store data it asks for. That data is handled by the AI's provider under its own terms. See our <a href="privacy.html">Privacy Policy</a>.</p>
+
+      <h2>Help</h2>
+      <p><strong>Email:</strong> support@stockkoala.com</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand"><img src="SK-TextLogo.webp" alt="StockKoala" class="footer-logo"></div>
+        <div class="footer-links">
+          <a href="/pricing/">Pricing</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="data-deletion.html">Data Deletion</a>
+          <a href="support.html">Support</a>
+        </div>
+        <div class="footer-contact">support@stockkoala.com</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('header');
+      if (!header) return;
+      var update = function () {
+        if (window.scrollY > 8) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    })();
+
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('nav-mobile');
+      if (!btn || !menu) return;
+      function close() {
+        btn.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('is-open');
+        setTimeout(function () { menu.hidden = true; }, 220);
+      }
+      function open() {
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        menu.hidden = false;
+        requestAnimationFrame(function () { menu.classList.add('is-open'); });
+      }
+      btn.addEventListener('click', function () {
+        if (btn.classList.contains('is-open')) close(); else open();
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && btn.classList.contains('is-open')) close();
+      });
+    })();
+
+    // Reveal on scroll
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
